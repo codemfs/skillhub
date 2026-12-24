@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best-Paper-Writing-Skill 完整中文使用说明</title>
+<style>
+:root{
+  --bg:#f5f7fb; --card:#ffffff; --ink:#1f2636; --ink2:#556074; --line:#e3e8f2;
+  --brand:#3f5bd8; --brand-deep:#2d3348; --gold:#e89a17; --green:#16803c;
+  --red:#cf3a3d; --warn:#b67400; --soft:#eef2ff; --soft-gold:#fff6e6;
+  --radius:12px; --shadow:0 2px 10px rgba(32,45,80,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:Consolas,"Cascadia Mono","Courier New",monospace;font-size:.9em;background:#edf1f8;color:#243252;padding:1px 5px;border-radius:4px;word-break:break-word}
+pre{background:#1e2536;color:#e8edf8;border-radius:10px;padding:14px 16px;overflow:auto;line-height:1.6;margin:12px 0;font-size:13px}
+pre code{background:none;color:inherit;padding:0;font-size:13px}
+.layout{display:flex;max-width:1440px;margin:0 auto}
+/* sidebar */
+aside{width:262px;flex:0 0 262px;position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 14px 30px;background:#fff;border-right:1px solid var(--line)}
+.brand{display:flex;gap:10px;align-items:center;padding:0 8px 16px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.brand .mark{width:36px;height:36px;flex:0 0 36px;border-radius:9px;background:linear-gradient(135deg,#3f5bd8,#6b7ef0);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px;letter-spacing:-1px}
+.brand b{display:block;font-size:14px;line-height:1.3}
+.brand span{font-size:11px;color:var(--ink2)}
+.toc-label{font-size:11px;font-weight:700;letter-spacing:.1em;color:#8b95a8;padding:6px 10px;text-transform:uppercase}
+nav a{display:block;padding:7px 10px;border-radius:7px;color:var(--ink2);font-size:13px;line-height:1.4;margin:1px 0}
+nav a:hover{background:#f2f5fc;color:var(--brand);text-decoration:none}
+nav a.active{background:var(--soft);color:var(--brand);font-weight:700}
+nav a .n{display:inline-block;width:22px;color:#9aa5b9;font-weight:700;font-size:11px}
+main{flex:1;min-width:0;padding:0 42px 80px}
+/* hero */
+.hero{background:linear-gradient(135deg,#2d3348 0%,#38487e 60%,#3f5bd8 100%);color:#fff;border-radius:0 0 18px 18px;padding:40px 44px 36px;margin:0 -42px 32px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:280px;height:280px;border-radius:50%;border:1px solid rgba(255,255,255,.14);box-shadow:0 0 0 55px rgba(255,255,255,.04)}
+.hero .eyebrow{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.14em;background:rgba(255,255,255,.16);padding:4px 11px;border-radius:99px;margin-bottom:14px}
+.hero h1{margin:0 0 10px;font-size:30px;line-height:1.3;letter-spacing:-.02em}
+.hero p{margin:0;max-width:780px;color:#dbe3ff;font-size:15px}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);padding:4px 11px;border-radius:99px;font-size:12px;color:#fff}
+.chip.ok{background:rgba(56,214,124,.2);border-color:rgba(56,214,124,.45);color:#d8ffe9}
+/* sections */
+section{margin:0 0 42px;scroll-margin-top:20px}
+h2{font-size:21px;margin:0 0 14px;padding-bottom:9px;border-bottom:2px solid var(--line);display:flex;align-items:center;gap:10px;color:var(--brand-deep)}
+h2 .idx{background:var(--brand);color:#fff;font-size:12px;width:26px;height:26px;border-radius:7px;display:inline-grid;place-items:center;flex:0 0 26px}
+h3{font-size:16px;margin:22px 0 10px;color:var(--brand-deep)}
+h4{font-size:14px;margin:14px 0 6px;color:var(--brand)}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:5px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.callout{border-left:4px solid var(--brand);background:var(--soft);padding:13px 16px;border-radius:0 9px 9px 0;margin:14px 0;font-size:14px}
+.callout.gold{border-color:var(--gold);background:var(--soft-gold)}
+.callout.green{border-color:var(--green);background:#eefaf2}
+.callout.red{border-color:var(--red);background:#fdf0f0}
+.callout b{display:block;margin-bottom:3px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0;background:#fff;border-radius:9px;overflow:hidden;border:1px solid var(--line)}
+th{background:#f0f3fb;color:var(--brand-deep);text-align:left;font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:9px 12px;border-bottom:1px solid #edf0f7;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#fafbff}
+.codebox{position:relative}
+.codebox .copy{position:absolute;right:10px;top:8px;background:#33405d;color:#dce4f5;border:1px solid #4b5b80;border-radius:6px;font-size:11px;padding:3px 9px;cursor:pointer;font-family:inherit}
+.codebox .copy:hover{background:#4b5b80;color:#fff}
+.codebox pre{padding-top:34px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:5px;margin-right:6px;vertical-align:1px}
+.tag.red{background:#fde9e9;color:var(--red)}
+.tag.amber{background:#fff2d9;color:var(--warn)}
+.tag.blue{background:#e8eeff;color:var(--brand)}
+.tag.green{background:#e4f6ea;color:var(--green)}
+.tag.gray{background:#eef1f6;color:#66718a}
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow)}
+.stat .v{font-size:25px;font-weight:800;color:var(--brand);line-height:1.2}
+.stat .l{font-size:12px;color:var(--ink2);margin-top:4px}
+/* workflow */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.step{background:#fff;border:1px solid var(--line);border-top:3px solid var(--brand);border-radius:9px;padding:11px 12px;box-shadow:var(--shadow)}
+.step .sn{font-size:11px;font-weight:800;color:var(--brand);letter-spacing:.05em}
+.step .st{font-size:13.5px;font-weight:700;margin:2px 0 4px}
+.step .sd{font-size:12px;color:var(--ink2);line-height:1.55}
+.step.opt{border-top-color:var(--gold)}
+.step.opt .sn{color:var(--gold)}
+.principle{background:#fff;border:1px solid var(--line);border-radius:10px;padding:15px 16px;box-shadow:var(--shadow)}
+.principle .pn{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.06em}
+.principle h4{margin:3px 0 6px;font-size:15px}
+.principle p{margin:0;font-size:13px;color:var(--ink2)}
+details{border:1px solid var(--line);border-radius:9px;background:#fff;margin:8px 0;box-shadow:var(--shadow)}
+summary{cursor:pointer;padding:12px 16px;font-weight:700;font-size:14px;color:var(--brand-deep);list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";color:var(--brand);font-size:18px;font-weight:400}
+details[open] summary::after{content:"－"}
+details .body{padding:0 16px 14px;border-top:1px solid #f0f2f8;font-size:13.5px}
+.tree{background:#1e2536;color:#d7e2f7;border-radius:10px;padding:15px 18px;font:12.5px/1.65 Consolas,monospace;overflow:auto;white-space:pre}
+.footer{text-align:center;font-size:12px;color:#8b95a8;border-top:1px solid var(--line);padding-top:20px}
+.backtop{position:fixed;right:22px;bottom:22px;width:40px;height:40px;border-radius:50%;background:var(--brand);color:#fff;border:none;font-size:18px;cursor:pointer;box-shadow:0 4px 14px rgba(63,91,216,.35);display:none}
+@media(max-width:1020px){
+  .layout{display:block} aside{position:static;width:100%;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+  nav{display:flex;flex-wrap:wrap;gap:3px} nav a{padding:5px 9px} .brand{padding-bottom:10px;margin-bottom:8px}
+  main{padding:0 18px 60px} .hero{margin:0 -18px 24px;padding:28px 22px} .hero h1{font-size:24px}
+  .grid2,.grid3,.grid4,.flow{grid-template-columns:1fr}
+}
+@media print{aside,.backtop,.copy{display:none} main{padding:0} .hero{border-radius:0;margin:0 0 20px;color:#111;background:#fff;border:1px solid #ccc} .hero p,.hero .chip{color:#333}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">
+    <div class="mark">BP</div>
+    <div><b>Best-Paper-Writing-Skill</b><span>完整中文使用说明 · v1.2</span></div>
+  </div>
+  <div class="toc-label">目录导航</div>
+  <nav id="toc">
+    <a href="#s0"><span class="n">00</span>结论与快速上手</a>
+    <a href="#s1"><span class="n">01</span>安装信息与文件清单</a>
+    <a href="#s2"><span class="n">02</span>它是什么 / 适用于什么</a>
+    <a href="#s3"><span class="n">03</span>四大核心原则</a>
+    <a href="#s4"><span class="n">04</span>完整工作流（Step 0–8）</a>
+    <a href="#s5"><span class="n">05</span>两种输入方式与信息表</a>
+    <a href="#s6"><span class="n">06</span>八类论文路由</a>
+    <a href="#s7"><span class="n">07</span>检查器与风格指标</a>
+    <a href="#s8"><span class="n">08</span>配图规划与 LaTeX 模板</a>
+    <a href="#s9"><span class="n">09</span>硬性规则速查</a>
+    <a href="#s10"><span class="n">10</span>可直接复制的提示词</a>
+    <a href="#s11"><span class="n">11</span>语料、评测与实测效果</a>
+    <a href="#s12"><span class="n">12</span>常见问题 FAQ</a>
+    <a href="#s13"><span class="n">13</span>许可与引用</a>
+  </nav>
+</aside>
+
+<main>
+<header class="hero">
+  <span class="eyebrow">WORKBUDDY 技能安装交付 · 中文说明文档</span>
+  <h1>Best-Paper-Writing-Skill 完整中文使用说明</h1>
+  <p>提炼自 60 篇 CVPR / ICCV / NeurIPS 获奖论文的写作方法：把研究要点变成标题、摘要、引言、方法、实验与配图底稿。没有提供的数据与引用只留 <code>[TODO]</code>，绝不编造。</p>
+  <div class="chips">
+    <span class="chip ok">✓ 已安装至用户级技能目录</span>
+    <span class="chip">版本 v1.2</span>
+    <span class="chip">Python 3 · 零第三方依赖</span>
+    <span class="chip">离线表单 · 中文界面</span>
+    <span class="chip">CC BY 4.0</span>
+  </div>
+</header>
+
+<section id="s0">
+  <h2><span class="idx">00</span>结论与快速上手</h2>
+  <div class="callout green">
+    <b>一句话结论</b>
+    技能已完整安装到 <code>C:\Users\wangs\.workbuddy\skills\bestpaper-writing\</code>（149 个文件，含官方 CVPR 2027 LaTeX 模板、中文信息表、范例库与 5 个检查脚本），并通过 Python 冒烟测试。在 WorkBuddy 中直接说出触发语即可启用，无需命令行安装。
+  </div>
+  <div class="grid3">
+    <div class="stat"><div class="v">60 篇</div><div class="l">CVPR / ICCV / NeurIPS 2021–2025 获奖论文语料</div></div>
+    <div class="stat"><div class="v">8 步</div><div class="l">从信息录入到交付自检的标准化流程</div></div>
+    <div class="stat"><div class="v">0 编造</div><div class="l">缺数字、缺引用一律标 [TODO]</div></div>
+  </div>
+  <h3>30 秒开始使用</h3>
+  <div class="codebox"><button class="copy">复制</button><pre><code>用 bestpaper-writing 技能，根据下面这段研究要点写论文的 Title、Abstract 和 Introduction：
+[粘贴你的研究内容，或先填写 assets/intake_form.html 导出的 JSON]</code></pre></div>
+  <p>若已有英文摘要希望润色改写，把上句替换成：<code>用 bestpaper-writing 技能，根据这段摘要写 Title、Abstract、Introduction、Methods 和 Experiments，并附修改对照表：[粘贴摘要]</code>。</p>
+  <div class="callout gold">
+    <b>重要边界（先读这一条）</b>
+    规则与统计来自英文顶会论文，因此<b>输出的论文正文为英文</b>；你可以全程用中文描述研究，中文信息表 <code>assets/intake_form.html</code> 也是中文界面。它面向 ML / CV 类论文的标题、摘要、引言、方法、实验与配图，<b>不适合</b>中文本科毕业论文正文、文献综述、审稿回复或普通校对；但其中「具体肯定前人 → 点明缺口与原因 → 观察推出方法 → 数字支撑主张」的论证骨架，可借鉴用于论文开题与结构打磨。
+  </div>
+</section>
+
+<section id="s1">
+  <h2><span class="idx">01</span>安装信息与文件清单</h2>
+  <table>
+    <tr><th style="width:170px">项目</th><th>内容</th></tr>
+    <tr><td>来源仓库</td><td><a href="https://github.com/gulucaptain/Best-Paper-Writing-Skill" target="_blank">https://github.com/gulucaptain/Best-Paper-Writing-Skill</a></td></tr>
+    <tr><td>技能名称</td><td><code>bestpaper-writing</code>（WorkBuddy 用户级技能，所有项目可用）</td></tr>
+    <tr><td>安装路径</td><td><code>C:\Users\wangs\.workbuddy\skills\bestpaper-writing\</code></td></tr>
+    <tr><td>版本 / 许可</td><td>v1.2；原创说明、模板、脚本采用 CC BY 4.0；范例短句版权归原论文作者</td></tr>
+    <tr><td>运行依赖</td><td>Python 3（系统已有 Python 3.13，无第三方包）；浏览器打开信息表无需联网</td></tr>
+    <tr><td>验证结果</td><td><code>check_draft.py --help</code> 正常；用含套话的测试句触发 <code>ERROR line 4: boilerplate claim</code>，检查器判定准确</td></tr>
+  </table>
+  <h3>已安装目录结构</h3>
+  <div class="tree">C:\Users\wangs\.workbuddy\skills\bestpaper-writing\
+├── SKILL.md                       # 技能入口：8 步工作流与硬性规则（必读）
+├── NOTICE.md / LICENSE-base-skill # 署名与许可说明
+├── agents/openai.yaml             # Codex 界面配置
+├── assets/
+│   ├── intake_form.html           # 中文离线信息表（自动保存、导出/导入 JSON）
+│   └── figures/                   # TikZ 样式、示意图与定性对比模板、matplotlib 样式
+├── references/
+│   ├── intake-form.md             # 完整字段清单与追问规则
+│   ├── routing.md                 # 八类论文路由与动机/张力类型
+│   ├── claim-calibration.md       # 主张强度与证据校准
+│   ├── abstract.md / introduction.md / method.md / experiments.md / figures.md
+│   ├── style-rules.md / latex-output.md / corpus-profile.md
+│   ├── corpus/corpus_stats.json   # 语料统计（20 项风格指标分位数）
+│   └── exemplars/                 # 段落、句式、短语范例库与整篇路线卡片
+├── scripts/
+│   ├── check_draft.py             # 草稿检查（ERROR / WARN / NOTE）
+│   ├── style_metrics.py           # 20 项指标 + 语料分位数
+│   ├── check_figures.py           # 图注、引用、矢量图与占位图检查
+│   ├── find_exemplars.py          # 按功能/论文类型检索范例
+│   └── intake_to_brief.py         # 把信息表 JSON 转为写作简报
+├── evals/                         # 5 个留出测试案例与 13 项评分标准
+└── repo-extras/                   # 仓库附加资源完整保留
+    ├── template/CVPR2027/         # 官方 CVPR 2027 LaTeX 作者套件
+    ├── data/                      # papers.csv · figure_stats.json · figure1_types.csv
+    ├── tools/figure_corpus_extract.py
+    ├── PAPER_LIST.md · README_zh.md · README.md · CHANGELOG.md · LICENSE · install.sh
+</div>
+  <div class="callout">
+    <b>说明</b>
+    仓库 README 提及的 <code>examples/</code> 目录在当前 main 分支源码包中不存在，属上游仓库内容，不影响技能运行。若日后需要安装到 Claude Code 或 Codex，可执行 <code>repo-extras/install.sh claude</code> 或 <code>repo-extras/install.sh codex</code>；WorkBuddy 已直接可用，无需再装。
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="idx">02</span>它是什么 / 适用于什么</h2>
+  <div class="grid2">
+    <div class="card">
+      <h4 style="color:var(--green)">✓ 适合</h4>
+      <ul>
+        <li>ML / CV 论文的 <b>Title、Abstract、Introduction、Method、Experiments</b> 初稿撰写与改写</li>
+        <li>把已有英文摘要改写得更有说服力，并给出逐句修改对照表</li>
+        <li>Figure 1 选型、配图规划表、TikZ 示意图与方法总览图绘制</li>
+        <li>直接写入官方 CVPR 2027 LaTeX 模板（<code>sec/0_abstract.tex</code>、<code>sec/1_intro.tex</code>）</li>
+        <li>对已有草稿单独运行风格检查器，剔除 AI 腔</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--red)">✕ 不适合</h4>
+      <ul>
+        <li>中文本科毕业论文正文、课程论文正文（规则基于英文顶会语料）</li>
+        <li>Related Work 文献综述、Rebuttal 审稿回复、纯文字校对</li>
+        <li>审稿任务：请用姊妹项目 <b>Best-Paper-Review-Skill</b>（注意会议对 LLM 审稿的政策限制）</li>
+        <li>需要编造或不存在的实验数字、基线、引用、结果图</li>
+      </ul>
+    </div>
+  </div>
+  <p>语料覆盖按会议：CVPR 22 · ICCV 12 · NeurIPS 26；按类型：方法改进 26 · 新能力 7 · 数据集 6 · 测量 5 · 机理分析 5 · 理论 4 · 规模规律 4 · 再检验 3。跨领域（NLP、机器人、系统）可用，但统计规律未必完全成立。</p>
+</section>
+
+<section id="s3">
+  <h2><span class="idx">03</span>四大核心原则</h2>
+  <div class="grid2">
+    <div class="principle"><div class="pn">PRINCIPLE 01</div><h4>不编造（No fabrication）</h4><p>数字、数据集、基线、引用与结果图只来自你的输入；缺失的一律留 <code>[TODO]</code> 或 <code>\TODO{}</code>，并汇总进 <code>report.md</code>。从不引用用户 bibliography 中不存在的 key。</p></div>
+    <div class="principle"><div class="pn">PRINCIPLE 02</div><h4>强而不虚（Strong, not inflated）</h4><p>按证据能支撑的最强措辞写主张：证据够就用 <i>outperforms</i>、<i>first</i>；证据不足就收窄适用范围，而不是加免责声明或弱化套话。</p></div>
+    <div class="principle"><div class="pn">PRINCIPLE 03</div><h4>学结构，不抄句子</h4><p>范例库只用于学习信息顺序与段落节奏；与范例连续 6 个词相同即判违规，评测脚本会计算与原文的 8-gram 重叠率以排除背诵。仓库不含任何论文 PDF 或全文。</p></div>
+    <div class="principle"><div class="pn">PRINCIPLE 04</div><h4>规则有上下限</h4><p>每条风格指标对齐获奖论文的中位数区间：既压制「, making …」分词尾句、破折号、套话与堆数字等 AI 习惯，也避免把文章压成一串干瘪短句。</p></div>
+  </div>
+</section>
+
+<section id="s4">
+  <h2><span class="idx">04</span>完整工作流（Step 0–8）</h2>
+  <p>关键纪律：<b>在 Step 4（骨架）完成之前不写任何正文</b>；先写 Abstract 与 Introduction，Method、Experiments 和配图再沿用同一张主张表。</p>
+  <div class="flow">
+    <div class="step"><div class="sn">STEP 0</div><div class="st">信息录入与补全</div><div class="sd">信息表 JSON 或直接贴摘要；缺必填项一次性追问，禁止编造。</div></div>
+    <div class="step"><div class="sn">STEP 1</div><div class="st">主张 / 张力 / 抓手</div><div class="sd">确定 Claim、张力类型、核心观察、简短叫法（Handle）、最相近工作与头条数字。</div></div>
+    <div class="step"><div class="sn">STEP 2</div><div class="st">论文类型路由</div><div class="sd">按 L1–L8 与动机类型选定摘要弧线和引言路线。</div></div>
+    <div class="step"><div class="sn">STEP 3</div><div class="st">主张校准表</div><div class="sd">逐条列出主张 + 证据 + 证据支持的最强措辞；标注头条/支撑/仅表格数字。</div></div>
+    <div class="step"><div class="sn">STEP 4</div><div class="st">段落骨架</div><div class="sd">每段一行（首句即段旨），摘要每句一行；标出关键转折句并建立主张索引。</div></div>
+    <div class="step"><div class="sn">STEP 5</div><div class="st">参照范例起草</div><div class="sd">检索 2–3 段同功能、同类型获奖范例学结构；禁止复用 ≥6 个连续词。</div></div>
+    <div class="step opt"><div class="sn">STEP 5b · 可选</div><div class="st">方法与实验</div><div class="sd">主张→证据映射；组件按「需要→机制→性质」展开；表格缺数留 <code>\TODO{}</code>。</div></div>
+    <div class="step opt"><div class="sn">STEP 5c · 可选</div><div class="st">配图规划与绘制</div><div class="sd">按论证路线选 Figure 1；已知机制用 TikZ 画，结果图一律留占位框。</div></div>
+    <div class="step"><div class="sn">STEP 6</div><div class="st">输出</div><div class="sd">指定 LaTeX 模板则写入模板，否则输出 Markdown（# Abstract / # Introduction）。</div></div>
+    <div class="step"><div class="sn">STEP 7</div><div class="st">自动 + 语义自检</div><div class="sd">跑 check_draft / style_metrics / check_figures，修完 ERROR，逐项复核 WARN。</div></div>
+    <div class="step" style="grid-column:span 2"><div class="sn">STEP 8</div><div class="st">交付论文文件 + report.md 作者报告</div><div class="sd">报告含核心主张、主张-证据表、[TODO] 清单、待回答问题、留给 Limitations 一节的要点、配图规划表及检查器摘要；若有改写，附「原句 → 改后句 → 获奖论文依据」修改对照表。</div></div>
+  </div>
+  <div class="callout">
+    <b>默认摘要与引言骨架</b>
+    摘要默认 <b>Setting → Gap → Method → Result</b>；引言必备四段：<b>具体肯定前人 → 带原因的具体缺口 → 方法（由一条观察推出）→ 有数字的结果</b>。常见加分项：开场具体场景、方法前的核心观察、方法后与最相近工作的对比、结尾立场（Stance）。局限与免责声明统一留给 Limitations，不进摘要与引言。
+  </div>
+</section>
+
+<section id="s5">
+  <h2><span class="idx">05</span>两种输入方式与信息表</h2>
+  <div class="grid2">
+    <div class="card">
+      <h4><span class="tag blue">方式一</span>填写离线信息表（推荐）</h4>
+      <p>用浏览器打开 <code>assets/intake_form.html</code>，中文界面、离线可用、自动保存草稿、支持导出与再次导入 JSON（schema <code>bestpaper-intake/v1</code>）。必填只有 5 项，<b>填得越详细，[TODO] 越少</b>。</p>
+      <p>导出 JSON 后交给技能，或先本地转换：</p>
+      <div class="codebox"><button class="copy">复制</button><pre><code>python scripts/intake_to_brief.py intake.json --out brief.md --bib refs.bib</code></pre></div>
+      <p style="font-size:12.5px;color:var(--ink2);margin:0">退出码 2 表示必填字段缺失。</p>
+    </div>
+    <div class="card">
+      <h4><span class="tag amber">方式二</span>贴入已有摘要</h4>
+      <p>技能<b>不会盲目重写</b>：先把摘要反向拆回信息表字段，展示「字段 / 草稿说法 / 已有·模糊·缺失」对照表；一次性追问缺项；你的数字、术语原样保留。</p>
+      <p>交付时附<b>修改对照表</b>：原句 → 改后句 → 依据的获奖论文写法，可逐条接受或拒绝。</p>
+      <p style="margin:0;font-size:12.5px;color:var(--ink2)">适合已有英文初稿、希望按 Best Paper 思路提升说服力的场景。</p>
+    </div>
+  </div>
+  <h3>信息表字段档位（v1.2）</h3>
+  <table>
+    <tr><th style="width:130px">档位</th><th style="width:90px">数量</th><th>字段内容</th></tr>
+    <tr><td><span class="tag gray">基本设置</span></td><td>下拉 + 勾选</td><td>会议 / 年份 / 页数（下拉），要写哪些部分（Title、Abstract、Introduction、Method、Experiments）</td></tr>
+    <tr><td><span class="tag red">🔴 必填</span></td><td>5 项</td><td>一句话说清这篇工作（one-line claim）、任务、现有方法在什么情况下不行、方法组成、头条结果</td></tr>
+    <tr><td><span class="tag amber">⭐ 推荐</span></td><td>8 项</td><td>现有最强方法、失败原因、核心观察、最相近工作、具体画面、效率优势、反直觉之处、团队内部对想法的叫法（Handle）；缺失时技能会先追问一次</td></tr>
+    <tr><td><span class="tag green">🟢 补充（折叠）</span></td><td>按需</td><td>额外优势与应用、论文类型、矛盾/张力类型、次要结果、开源内容、局限、其他材料、<code>refs.bib</code></td></tr>
+    <tr><td><span class="tag blue">🔵 方法与实验（折叠）</span></td><td>按需</td><td>一个直接粘贴材料的大框；需要时再逐项填符号、组件、目标函数、数据集、指标、对比方法、结果表、消融实验</td></tr>
+  </table>
+  <h3>可直接复制的填写模板（来自 references/intake-form.md）</h3>
+  <div class="codebox"><button class="copy">复制</button><pre><code>**Task**: Given [input], we [estimate/generate/...] [output]. Applications: [A], [B].
+**Prior approach**: Most methods [mechanism]. They assume [assumption].
+**Failure + reason**: When [condition], they [observable failure], because [technical reason].
+**Closest work**: [X] — differs from us in [specific aspect]; [Y] — ...
+**Key insight**: [property of the problem] allows [our design].
+**Method**: [Name]: (1) [component] — [mechanism]; (2) [component] — [mechanism].
+**Evidence**: On [benchmark], [metric] [ours] vs [baseline] = [numbers] (Table [k]);
+             ablation: [finding] (Table [m]).
+**Handle / example / tension**: [term]; [one concrete example]; [what makes it hard or surprising].
+**What it changes**: [the belief or practice this work changes].
+**Limitations (for the Limitations section)**: Fails when [...]; costs [...].
+**Figure 1**: [what it shows].
+**Venue / length**: [CVPR, 8 pages].</code></pre></div>
+  <div class="callout gold"><b>追问逻辑</b>：如果只写了「现有方法不好」而没写技术原因，技能会追问 <i>现有方法的哪个假设或计算环节失效？</i>；如果「核心观察」写成架构描述，会追问 <i>问题的什么性质让这个设计成立？</i>；如果缺少数字，草稿保持 <code>[TODO: number]</code> 且措辞收敛到 suggest 级别。</div>
+</section>
+
+<section id="s6">
+  <h2><span class="idx">06</span>八类论文路由</h2>
+  <p>Step 2 按「首个命中优先」判断论文类型，再为 L1 / L2 选动机类型与张力类型，从而确定摘要弧线与引言路线。</p>
+  <table>
+    <tr><th style="width:70px">类型</th><th style="width:130px">判定依据（首个 yes 命中）</th><th>引言路线要点</th></tr>
+    <tr><td><b>L6</b> 理论</td><td>主要贡献是定理 / 界</td><td>问题 → 已知结果 → 用文字陈述主结果 → 比较 → 影响/提纲</td></tr>
+    <tr><td><b>L7</b> 数据集/资源</td><td>主要交付是数据集 / benchmark / 平台</td><td>想要的能力 + 为何缺数据 → 采集原则 → 规模与内容 + 相近数据集 → 催生的发现 → 发布</td></tr>
+    <tr><td><b>L8</b> 测量</td><td>新传感器 / 光学 / 物理测量</td><td>现象与场景 → 传感器权衡 →  Sensing 原理 → 原型结果</td></tr>
+    <tr><td><b>L4</b> 再检验</td><td>重新检验流行观点</td><td>先肯定该观点 → 提问 → 我们的检验 → 发现 → 立场</td></tr>
+    <tr><td><b>L5</b> 机理分析</td><td>解释已知现象</td><td>现象 → 候选解释及其不足 → 命名的机制 → 控制实验 + 可解模型作区分证据</td></tr>
+    <tr><td><b>L3</b> 规模规律</td><td>系统扫描得到经验规律 / 配方</td><td>实际决策或开放问题 → 变量、响应与预算 → 系统扫描 → 发现的规律性 → 留出验证 / 实用配方</td></tr>
+    <tr><td><b>L2</b> 新能力</td><td>让此前不可能的事成为可能</td><td>具体场景开场 → 缺口与「主因是…」→ 以机制定义目标 → 技术 + 副作用修补 → 新评测</td></tr>
+    <tr><td><b>L1</b> 方法改进</td><td>把已有任务做得更好</td><td>具体肯定前人 → 缺口与技术原因 → 观察推出方法 → 与最相近工作对比 → 结果</td></tr>
+  </table>
+  <div class="grid2">
+    <div class="card">
+      <h4>L1 / L2 动机类型</h4>
+      <table style="margin:0">
+        <tr><th>类型</th><th>何时选</th></tr>
+        <tr><td><code>failure</code></td><td>强方法在特定可复现条件下失效（能用图展示基线明显失败）</td></tr>
+        <tr><td><code>cost</code></td><td>现有方法或显然的修补可行，但太慢 / 太贵 / 太复杂（能量化省掉的代价）</td></tr>
+        <tr><td><code>capability-gap</code></td><td>现有模型完全做不到用户想要的事（全任务无合理基线）</td></tr>
+        <tr><td><code>insight</code></td><td>一条分析或经验观察让复杂流水线变得不必要</td></tr>
+        <tr><td><code>trend</code></td><td>本工作是可见领域趋势的下一步（能讲三阶段历史）</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h4>张力类型（55 篇获奖论文中的频次）</h4>
+      <ul style="margin-bottom:0">
+        <li><code>tradeoff</code> 两个目标相互拉扯（21）</li>
+        <li><code>capability-missing</code> 能力缺失（13）</li>
+        <li><code>obvious-fix-too-costly</code> 显然解法代价过高（8）</li>
+        <li><code>unexplained-phenomenon</code> 未解释现象（6）</li>
+        <li><code>open-question</code> 开放问题（4）</li>
+        <li><code>belief-overturned</code> 推翻固有认知（2）</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="s7">
+  <h2><span class="idx">07</span>检查器与风格指标</h2>
+  <p>仅需 Python 3，无第三方依赖。技能在 Step 7 自动执行；也可对已有草稿单独运行。路径以技能目录为基准：</p>
+  <div class="codebox"><button class="copy">复制</button><pre><code>S="C:/Users/wangs/.workbuddy/skills/bestpaper-writing/scripts"
+python "$S/check_draft.py"   paper/sec/0_abstract.tex paper/sec/1_intro.tex   # ERROR / WARN / NOTE
+python "$S/style_metrics.py" paper/sec/0_abstract.tex                        # 20 项指标 + 语料分位数
+python "$S/check_figures.py" paper/main.tex --layout two                     # 图注/引用/矢量图/占位图</code></pre></div>
+  <table>
+    <tr><th style="width:170px">脚本</th><th>检查内容</th></tr>
+    <tr><td><code>check_draft.py</code></td><td>套话（boilerplate）、分词尾句（", making …"）、破折号、超量数字、连接词、模糊限制词、句子长度、连续短句等；对照获奖论文 90% 区间，输出 ERROR / WARN / NOTE。支持 <code>--max-words</code>。</td></tr>
+    <tr><td><code>style_metrics.py</code></td><td>输出 20 项风格指标及其在获奖论文语料中的百分位，便于判断草稿是否落在合理区间。</td></tr>
+    <tr><td><code>check_figures.py</code></td><td>图注长度与首句结论、破折号、标签与正文引用、是否用位图绘图、绝对宽度、浮动体数量、剩余占位图清单；<code>--layout two|one</code> 对应双栏/单栏模板。</td></tr>
+    <tr><td><code>find_exemplars.py</code></td><td>按段落功能、论文类型、句式 move 或短语功能检索获奖范例（Step 5 使用）。例如 <code>--para motivation --type L1</code>。</td></tr>
+    <tr><td><code>intake_to_brief.py</code></td><td>把信息表 JSON 转成写作简报 <code>brief.md</code>，可同时提取 <code>refs.bib</code>。</td></tr>
+  </table>
+  <h3>输出级别怎么读</h3>
+  <ul>
+    <li><span class="tag red">ERROR</span>必须修复：如套话主张、任何破折号、编造风险。</li>
+    <li><span class="tag amber">WARN</span>草稿落在 90% 获奖论文区间之外，或命中已知 AI 腔；修改或在 <code>report.md</code> 说明理由，但<b>不要为了指标牺牲 memorable 的短转折句、原因句或标题里的 Handle</b>。</li>
+    <li><span class="tag blue">NOTE</span>信息性提示：例如草稿对工作的推广力度低于获奖论文水平，或列出仍待补的占位图。</li>
+  </ul>
+  <div class="codebox"><button class="copy">复制</button><pre><code>ERROR line 3: boilerplate claim
+   &gt; Extensive experiments demonstrate the effectiveness of our method on ImageNet, ...
+WARN line 0: abstract: share of sentences ending in a participial clause
+   (', making ...', ', extending ...'); merge with because/while/by/which or end
+   the sentence (0.67; 90% of award papers &lt;= 0.25)</code></pre></div>
+</section>
+
+<section id="s8">
+  <h2><span class="idx">08</span>配图规划与 LaTeX 模板</h2>
+  <h3>配图规则（Step 5c，v1.1 引入）</h3>
+  <ol>
+    <li>先做<b>配图规划表</b>：每张图一行，列位置、承载的主张、类型、子图、所需材料、状态、图注的结论句。每条主主张都要有图或表；每张图只承载一条主张。</li>
+    <li>按路由选择 <b>Figure 1 类型</b>：<code>failure</code> → diagnosis / contrast-results；<code>cost</code>、<code>insight</code> → contrast-schematic；<code>capability-gap</code>、<code>trend</code> → showcase；规模规律与再检验 → plot；机理与理论 → concept；数据集 → resource。双栏模板中通常放在第 1 页通栏。</li>
+    <li><b>立刻能画的才画</b>：机制示意图、方法总览、数据流图用 TikZ + <code>assets/figures/figures_preamble.tex</code>，未知机制部分画虚线；<b>凡涉及结果的图（渲染图、定性对比网格、曲线、数字）一律留带框占位区</b>，把完整规划写进图注 <code>\FigPlan{…}</code>；有数据的曲线用 <code>assets/figures/plot_style.py</code> 与 <code>bestpaper.mplstyle</code>。</li>
+    <li>图注以结论句开头；各图的方法配色、命名与符号保持一致并与正文一致。</li>
+  </ol>
+  <div class="callout red"><b>铁律</b>：绝不编造图像内容。没有作者提供的素材，不得生成虚构的结果图、渲染图、曲线或数字。</div>
+  <h3>官方 CVPR 2027 作者套件</h3>
+  <p>已随技能保存在 <code>repo-extras/template/CVPR2027/</code>。直接复制到论文工作目录后指定写入即可：</p>
+  <div class="codebox"><button class="copy">复制</button><pre><code>用 bestpaper-writing 技能写摘要和引言，直接写进 template/CVPR2027 的副本：
+摘要放 sec/0_abstract.tex，引言放 sec/1_intro.tex。</code></pre></div>
+  <p>不提供模板时默认输出 Markdown（<code># Abstract</code>、<code># Introduction</code>）；正文不得出现流程标签、工作注释或除 <code>[TODO: …]</code> / <code>\todo{…}</code> 以外的方括号备注。</p>
+</section>
+
+<section id="s9">
+  <h2><span class="idx">09</span>硬性规则速查（来自 SKILL.md）</h2>
+  <table>
+    <tr><th style="width:44px">#</th><th>规则</th></tr>
+    <tr><td>1</td><td>绝不编造数字、数据集、基线、引用或结果；只引用用户 bibliography 中存在的 key，缺失标 <code>[TODO: cite …]</code></td></tr>
+    <tr><td>2</td><td>摘要与引言不写局限、自我削弱的句子或防御性限定语；这些内容统一记入 <code>report.md</code> 供 Limitations 一节使用</td></tr>
+    <tr><td>3</td><td>摘要与引言讲故事，表格给数字</td></tr>
+    <tr><td>4</td><td>禁止泛泛开场（如 <i>has attracted increasing attention</i>）；不用没有具体后续支撑的形容词吹捧方法</td></tr>
+    <tr><td>5</td><td>不要把工作表述成「给朴素基线打补丁」；用量化理由排除显然替代方案是可以的</td></tr>
+    <tr><td>6</td><td>术语一经引入就固定不变；同一主张在引言里只说一次</td></tr>
+    <tr><td>7</td><td><b>不用破折号</b>（em dash <code>—</code>、<code>---</code>、带空格 en dash）：改用冒号、逗号、括号或另起一句；数字范围 2–3 与连字符复合词 image–motion 除外。<code>check_draft.py</code> 把每个破折号报为 ERROR</td></tr>
+    <tr><td>8</td><td><b>写机制，不写抽象名词</b>：输入没说清组件怎么工作时写 <code>[TODO: …]</code> 并追问，不用 state / record / inspection / protocol 之类空词填补</td></tr>
+    <tr><td>9</td><td><b>用关系描述组件</b>：说明每个组件解决什么问题、下一个组件补它什么漏洞，而不是 A、B、C 并列罗列</td></tr>
+    <tr><td>10</td><td>信息表或笔记中的图表编号指作者完整草稿，不要在摘要/引言里引用，只列进 <code>report.md</code></td></tr>
+    <tr><td>11</td><td><b>至多一两句警句式对照</b>（“X is not Y”）；其余用平实陈述</td></tr>
+    <tr><td>12</td><td>不以 <code>", making X possible"</code> / <code>", extending Y"</code> 这类分词短语收尾来重复意义（获奖论文约 8%，AI 草稿常 ≥30%）</td></tr>
+    <tr><td>13</td><td>不编造配图内容；结果图保持占位并把规划写在图注中</td></tr>
+  </table>
+  <div class="callout"><b>可定制项</b>：若不需要「禁用破折号」这条作者偏好，直接在 <code>SKILL.md</code> 的 Hard rules 中删除对应条目即可。</div>
+</section>
+
+<section id="s10">
+  <h2><span class="idx">10</span>可直接复制的提示词</h2>
+  <p>在 WorkBuddy 对话框粘贴以下任一模板，把方括号内容替换为你的材料即可。</p>
+
+  <h3>① 信息表 JSON → 全套初稿（Mode A）</h3>
+  <div class="codebox"><button class="copy">复制</button><pre><code>用 bestpaper-writing 技能，根据这份信息表 JSON 写出论文的 Title、Abstract、
+Introduction、Methods 和 Experiments，并生成 report.md：
+[粘贴 intake_form.html 导出的 JSON]</code></pre></div>
+
+  <h3>② 中文研究要点 → 摘要 + 引言（最常用）</h3>
+  <div class="codebox"><button class="copy">复制</button><pre><code>用 bestpaper-writing 技能，根据下面的研究要点，按 CVPR/ICCV/NeurIPS 获奖论文
+的写法起草英文 Title、Abstract 和 Introduction，并附 report.md。
+缺失的数字、基线和引用请保留 [TODO]，不要编造：
+
+任务：[输入 → 输出，应用场景]
+现有最强方法：[机制与假设]
+具体失效与原因：[在什么条件下、观察到什么现象、技术上为什么]
+最相近工作：[1–2 篇及可核查的差异]
+核心观察：[一句话，为什么我们的方法能成立]
+方法组成：[名称 + 每个组件的一句话机制]
+实验结果：[数据集、基线、指标、数字、表号]
+局限：[留给 Limitations 一节]</code></pre></div>
+
+  <h3>③ 已有英文摘要 → 改写 + 修改对照表（Mode B）</h3>
+  <div class="codebox"><button class="copy">复制</button><pre><code>用 bestpaper-writing 技能处理下面这段摘要：先把它拆回信息表字段，用表格告诉我
+哪些已有、哪些模糊、哪些缺失，并一次性追问缺项；然后写出 Title、Abstract、
+Introduction、Methods 和 Experiments，附「原句 → 改后句 → 依据的获奖论文写法」
+修改对照表。我的数字与术语请原样保留。
+
+[粘贴已有英文摘要]</code></pre></div>
+
+  <h3>④ 直接写入 CVPR 2027 模板</h3>
+  <div class="codebox"><button class="copy">复制</button><pre><code>用 bestpaper-writing 技能，把摘要和引言直接写进 template/CVPR2027 的副本：
+摘要放 sec/0_abstract.tex，引言放 sec/1_intro.tex；完成后运行 check_draft.py
+和 style_metrics.py 自检并修复所有 ERROR。</code></pre></div>
+
+  <h3>⑤ 仅用检查器体检已有草稿</h3>
+  <div class="codebox"><button class="copy">复制</button><pre><code>用 bestpaper-writing 技能里的 check_draft.py、style_metrics.py 和
+check_figures.py 检查我这份草稿，列出所有 ERROR 与 WARN，并逐条给出修改建议：
+[粘贴草稿或给出 .tex 文件路径]</code></pre></div>
+
+  <h3>⑥ 配图规划与示意图</h3>
+  <div class="codebox"><button class="copy">复制</button><pre><code>用 bestpaper-writing 技能为这篇论文制定配图规划表（每张图的主张、类型、
+子图、所需材料、状态、图注结论句），选定 Figure 1 类型，并用 TikZ 画出
+已知机制的方法总览；没有提供结果素材的图一律保留占位框和 \FigPlan{} 规划。</code></pre></div>
+</section>
+
+<section id="s11">
+  <h2><span class="idx">11</span>语料、评测与实测效果</h2>
+  <div class="grid4">
+    <div class="stat"><div class="v">55 篇</div><div class="l">逐句标注功能、拟合规则与风格统计</div></div>
+    <div class="stat"><div class="v">44 篇</div><div class="l">有可用配图，用于版式与 Figure 1 统计</div></div>
+    <div class="stat"><div class="v">5 篇</div><div class="l">2024 年留出测试，仅用于评测</div></div>
+    <div class="stat"><div class="v">13 条</div><div class="l">评分标准 + 8-gram 重叠防背诵检查</div></div>
+  </div>
+  <p>完整 60 篇清单见 <code>repo-extras/PAPER_LIST.md</code>，结构与风格统计见 <code>references/corpus-profile.md</code> 与 <code>references/corpus/corpus_stats.json</code>。</p>
+  <h3>留出测试案例（<code>evals/</code>）</h3>
+  <table>
+    <tr><th>Case</th><th>原论文（测试时隐藏）</th><th>奖项</th></tr>
+    <tr><td><code>image-space-motion-prior</code></td><td>Generative Image Dynamics</td><td>CVPR 2024 Best Paper</td></tr>
+    <tr><td><code>next-scale-autoregressive-images</code></td><td>Visual Autoregressive Modeling (VAR)</td><td>NeurIPS 2024 Best Paper</td></tr>
+    <tr><td><code>taylor-mode-operator-estimator</code></td><td>Stochastic Taylor Derivative Estimator</td><td>NeurIPS 2024 Best Paper</td></tr>
+    <tr><td><code>participatory-alignment-dataset</code></td><td>The PRISM Alignment Dataset</td><td>NeurIPS 2024 D&amp;B Best Paper</td></tr>
+    <tr><td><code>guidance-with-weaker-model</code></td><td>Guiding a Diffusion Model with a Bad Version of Itself</td><td>NeurIPS 2024 Best Paper Runner-up</td></tr>
+  </table>
+  <div class="callout green">
+    <b>官方实测对比</b>
+    在留出测试的一个 case 上，直接让 AI 写的摘要被检查器标出 <b>1 个 ERROR、1 个 WARN</b>，67% 的句子以 ", making …" 式分词尾句收尾；按本技能写的版本 <b>0 ERROR、0 WARN</b>，此类句子降到 <b>0%</b>，回到获奖论文区间（中位数 8%）。
+  </div>
+</section>
+
+<section id="s12">
+  <h2><span class="idx">12</span>常见问题 FAQ</h2>
+  <details><summary>装好后 WorkBuddy 里怎么确认技能已生效？</summary><div class="body">技能文件位于用户级目录 <code>C:\Users\wangs\.workbuddy\skills\bestpaper-writing\SKILL.md</code>。若当前会话未立即识别，重启一次对话再说出「用 bestpaper-writing 技能……」即可；也可直接引用 <code>@skill:bestpaper-writing</code>。</div></details>
+  <details><summary>能写中文论文吗？</summary><div class="body">不能输出中文论文正文。规则与统计均来自英文获奖论文，正文输出为英文；但你可以用中文描述研究，<code>intake_form.html</code> 界面也是中文。中文本科论文可借鉴其论证顺序与主张-证据校准方法，但不要直接套用英文风格指标。</div></details>
+  <details><summary>会不会抄获奖论文？</summary><div class="body">不会。范例只用于学习信息顺序与节奏，硬性规则禁止复用范例中任何连续 6 个词，评测脚本会计算输出与原文的 8-gram 重叠；仓库本身不含任何论文 PDF 或全文。</div></details>
+  <details><summary>为什么摘要和引言里不写局限？</summary><div class="body">这是作者偏好：局限、失败案例与免责声明统一放到 Limitations 一节。技能会把它们收集到 <code>report.md</code>，方便后续撰写该节，同时避免在摘要/引言中自我削弱主张。</div></details>
+  <details><summary>为什么禁用破折号？</summary><div class="body">同样是作者偏好。AI 草稿过度使用破折号，因此改用冒号、逗号、括号或拆成两句，<code>check_draft.py</code> 把每个破折号报为 ERROR。不想要这条规则可删除 <code>SKILL.md</code> 中 Hard rules 的对应条款。</div></details>
+  <details><summary>信息表必须全填吗？填不全怎么办？</summary><div class="body">只强制 5 项；8 项推荐字段缺失时技能会在起草前一次性追问，仍无法提供就继续用 <code>[TODO: …]</code> 占位并写入 <code>report.md</code>。填得越详细，[TODO] 越少。</div></details>
+  <details><summary>能用于审稿或写文献综述吗？</summary><div class="body">不能。审稿请用姊妹项目 Best-Paper-Review-Skill（且需先确认目标会议是否允许 LLM 参与审稿）；本技能明确不用于 Related Work 综述、Rebuttal 与纯校对。</div></details>
+  <details><summary>信息表路径在哪里？怎么打不开？</summary><div class="body">完整路径：<code>C:\Users\wangs\.workbuddy\skills\bestpaper-writing\assets\intake_form.html</code>。它是单个离线 HTML 文件，双击用任意浏览器打开即可；草稿自动保存在浏览器本地，可导出 JSON 并再次导入。</div></details>
+  <details><summary>检查器报了 WARN 一定要全部改吗？</summary><div class="body">ERROR 必须修；WARN 表示超出 90% 获奖论文区间或命中 AI 腔，应修改或在 <code>report.md</code> 说明保留理由。特别地，不要为了指标合并掉关键转折短句、原因句或标题中的 Handle：一篇略偏统计均值但令人记得住的草稿，优于统计均值却平庸的草稿。</div></details>
+</section>
+
+<section id="s13">
+  <h2><span class="idx">13</span>许可与引用</h2>
+  <div class="card">
+    <p>原创内容（说明、模板、脚本）采用 <b>CC BY 4.0</b>；<code>references/exemplars/</code> 中的论文短句仅作教学评论引用并注明出处，版权归原论文作者，<b>请勿复制进新论文</b>。仓库不含论文 PDF 或全文。详见技能目录 <code>NOTICE.md</code> 与 <code>repo-extras/LICENSE</code>。</p>
+    <h4>如果你用它写出了论文，可按以下格式引用</h4>
+    <div class="codebox"><button class="copy">复制</button><pre><code>@misc{bestpaperwritingskill2026,
+  title  = {Best-Paper-Writing-Skill: Writing Papers the Way Award Papers Are Written},
+  author = {{Best-Paper-Writing-Skill contributors}},
+  year   = {2026},
+  howpublished = {\url{https://github.com/gulucaptain/Best-Paper-Writing-Skill}}
+}</code></pre></div>
+    <p style="margin:0;font-size:12.5px;color:var(--ink2)">说明文档生成日期：2026-12-24 · 基于仓库 main 分支 v1.2 · 适用于 WorkBuddy 本地技能环境。</p>
+  </div>
+</section>
+
+<div class="footer">Best-Paper-Writing-Skill 中文使用说明 · 离线单页版</div>
+</main>
+</div>
+<button class="backtop" id="backtop" title="回到顶部">↑</button>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('#toc a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function onScroll(){
+    var y=window.scrollY+120, cur=0;
+    secs.forEach(function(s,i){if(s && s.offsetTop<=y) cur=i});
+    links.forEach(function(a,i){a.classList.toggle('active',i===cur)});
+    document.getElementById('backtop').style.display=window.scrollY>400?'block':'none';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  document.getElementById('backtop').onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
+  [].slice.call(document.querySelectorAll('.codebox .copy')).forEach(function(btn){
+    btn.onclick=function(){
+      var text=btn.parentElement.querySelector('pre').innerText;
+      navigator.clipboard.writeText(text).then(function(){
+        var old=btn.textContent; btn.textContent='已复制';
+        setTimeout(function(){btn.textContent=old},1400);
+      });
+    };
+  });
+})();
+</script>
+</body>
+</html>
