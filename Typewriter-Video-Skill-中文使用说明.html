@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Typewriter Video 技能 · 完整中文使用说明</title>
+<style>
+:root{
+  --bg:#f5f7fb; --card:#ffffff; --ink:#1f2636; --ink2:#556074; --line:#e3e8f2;
+  --brand:#2f6fed; --brand-deep:#1e293b; --teal:#0d9488; --gold:#e89a17; --green:#16803c;
+  --red:#cf3a3d; --warn:#b67400; --soft:#eef4ff; --soft-teal:#e6f8f5; --soft-gold:#fff6e6;
+  --radius:12px; --shadow:0 2px 10px rgba(32,45,80,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:Consolas,"Cascadia Mono","Courier New",monospace;font-size:.9em;background:#edf1f8;color:#243252;padding:1px 5px;border-radius:4px;word-break:break-word}
+pre{background:#1b2233;color:#e8edf8;border-radius:10px;padding:14px 16px;overflow:auto;line-height:1.6;margin:12px 0;font-size:13px}
+pre code{background:none;color:inherit;padding:0;font-size:13px}
+.layout{display:flex;max-width:1440px;margin:0 auto}
+aside{width:262px;flex:0 0 262px;position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 14px 30px;background:#fff;border-right:1px solid var(--line)}
+.brand{display:flex;gap:10px;align-items:center;padding:0 8px 16px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.brand .mark{width:36px;height:36px;flex:0 0 36px;border-radius:9px;background:linear-gradient(135deg,#1e293b,#2f6fed);color:#5eead4;display:grid;place-items:center;font-weight:800;font-size:17px;letter-spacing:-1px;font-family:Consolas,monospace}
+.brand b{display:block;font-size:14px;line-height:1.3}
+.brand span{font-size:11px;color:var(--ink2)}
+.toc-label{font-size:11px;font-weight:700;letter-spacing:.1em;color:#8b95a8;padding:6px 10px;text-transform:uppercase}
+nav a{display:block;padding:7px 10px;border-radius:7px;color:var(--ink2);font-size:13px;line-height:1.4;margin:1px 0}
+nav a:hover{background:#f2f5fc;color:var(--brand);text-decoration:none}
+nav a.active{background:var(--soft);color:var(--brand);font-weight:700}
+nav a .n{display:inline-block;width:22px;color:#9aa5b9;font-weight:700;font-size:11px}
+main{flex:1;min-width:0;padding:0 42px 80px}
+.hero{background:linear-gradient(135deg,#1e293b 0%,#25406b 58%,#2f6fed 100%);color:#fff;border-radius:0 0 18px 18px;padding:40px 44px 36px;margin:0 -42px 32px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:280px;height:280px;border-radius:50%;border:1px solid rgba(255,255,255,.14);box-shadow:0 0 0 55px rgba(255,255,255,.04)}
+.hero .eyebrow{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.14em;background:rgba(255,255,255,.16);padding:4px 11px;border-radius:99px;margin-bottom:14px}
+.hero h1{margin:0 0 10px;font-size:30px;line-height:1.3;letter-spacing:-.02em}
+.hero p{margin:0;max-width:820px;color:#dbe3ff;font-size:15px}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);padding:4px 11px;border-radius:99px;font-size:12px;color:#fff}
+.chip.ok{background:rgba(56,214,124,.2);border-color:rgba(56,214,124,.45);color:#d8ffe9}
+section{margin:0 0 42px;scroll-margin-top:20px}
+h2{font-size:21px;margin:0 0 14px;padding-bottom:9px;border-bottom:2px solid var(--line);display:flex;align-items:center;gap:10px;color:var(--brand-deep)}
+h2 .idx{background:var(--brand);color:#fff;font-size:12px;width:26px;height:26px;border-radius:7px;display:inline-grid;place-items:center;flex:0 0 26px}
+h3{font-size:16px;margin:22px 0 10px;color:var(--brand-deep)}
+h4{font-size:14px;margin:14px 0 6px;color:var(--brand)}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:5px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.callout{border-left:4px solid var(--brand);background:var(--soft);padding:13px 16px;border-radius:0 9px 9px 0;margin:14px 0;font-size:14px}
+.callout.gold{border-color:var(--gold);background:var(--soft-gold)}
+.callout.green{border-color:var(--green);background:#eefaf2}
+.callout.red{border-color:var(--red);background:#fdf0f0}
+.callout.teal{border-color:var(--teal);background:var(--soft-teal)}
+.callout b{display:block;margin-bottom:3px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0;background:#fff;border-radius:9px;overflow:hidden;border:1px solid var(--line)}
+th{background:#f0f3fb;color:var(--brand-deep);text-align:left;font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:9px 12px;border-bottom:1px solid #edf0f7;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#fafbff}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:5px;margin-right:6px;vertical-align:1px}
+.tag.red{background:#fde9e9;color:var(--red)}
+.tag.amber{background:#fff2d9;color:var(--warn)}
+.tag.blue{background:#e8eeff;color:var(--brand)}
+.tag.green{background:#e4f6ea;color:var(--green)}
+.tag.gray{background:#eef1f6;color:#66718a}
+.tag.teal{background:#dcf7f2;color:var(--teal)}
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow)}
+.stat .v{font-size:22px;font-weight:800;color:var(--brand);line-height:1.2}
+.stat .l{font-size:12px;color:var(--ink2);margin-top:4px}
+.step{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
+.step .num{width:28px;height:28px;flex:0 0 28px;border-radius:8px;background:var(--brand-deep);color:#5eead4;font-weight:800;display:grid;place-items:center;font-size:13px;font-family:Consolas,monospace}
+.step h4{margin:0 0 4px;font-size:15px;color:var(--brand-deep)}
+.step p{margin:0;font-size:13.5px;color:var(--ink2)}
+.kbd{display:inline-block;border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:4px;padding:0 5px;font:12px Consolas,monospace;background:#f8fafc;color:#334155}
+.check{list-style:none;padding-left:0}
+.check li{padding-left:22px;position:relative}
+.check li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.tree{font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.65;background:#1b2233;color:#dbe4f5;padding:16px 18px;border-radius:10px;overflow:auto}
+.tree .c{color:#7c8aa5}
+.tree .d{color:#5eead4;font-weight:700}
+.tree .f{color:#f8fafc}
+footer{border-top:1px solid var(--line);padding-top:18px;color:#8b95a8;font-size:12.5px}
+@media(max-width:980px){aside{display:none}main{padding:0 20px 60px}.hero{margin:0 -20px 26px;padding:30px 22px}.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand"><div class="mark">&gt;_</div><div><b>Typewriter Video</b><span>技能中文使用说明 · v1.1</span></div></div>
+  <div class="toc-label">目录导航</div>
+  <nav>
+    <a href="#s0"><span class="n">00</span>结论速览</a>
+    <a href="#s1"><span class="n">01</span>安装与验证</a>
+    <a href="#s2"><span class="n">02</span>五步快速上手</a>
+    <a href="#s3"><span class="n">03</span>打字速度与帧成本</a>
+    <a href="#s4"><span class="n">04</span>功能与字段速查</a>
+    <a href="#s5"><span class="n">05</span>主题与音效包</a>
+    <a href="#s6"><span class="n">06</span>画幅与配置</a>
+    <a href="#s7"><span class="n">07</span>旁白同步（A-roll）</a>
+    <a href="#s8"><span class="n">08</span>叙事技巧</a>
+    <a href="#s9"><span class="n">09</span>故障排查</a>
+    <a href="#s10"><span class="n">10</span>调用话术与文件索引</a>
+  </nav>
+</aside>
+
+<main>
+<div class="hero">
+  <div class="eyebrow">AI AGENT SKILL · AGENTSKILLS.IO 格式</div>
+  <h1>🎹 Typewriter Video 技能 · 完整中文使用说明</h1>
+  <p>VS Code 风格打字机动画视频生成技能：文字逐字出现，配机械键盘音效，支持 4 种打字节奏、幽灵补全、删除重打、中文拼音输入法、内嵌图片、8 套主题、4 套音效包，并可逐帧对齐旁白音频。基于 Remotion（React 视频渲染）构建。</p>
+  <div class="chips">
+    <span class="chip ok">✓ 已安装并启用</span>
+    <span class="chip">Node v22.23.4 / npm 10.9.9 就绪</span>
+    <span class="chip">模板资源 53 个音效 + 3 个字体 齐全</span>
+    <span class="chip">MIT 许可</span>
+  </div>
+</div>
+
+<section id="s0">
+<h2><span class="idx">00</span>结论速览</h2>
+<div class="grid4">
+  <div class="stat"><div class="v">已安装</div><div class="l">用户级技能目录，系统已识别并启用</div></div>
+  <div class="stat"><div class="v">8 套</div><div class="l">可切换视觉主题</div></div>
+  <div class="stat"><div class="v">4 套</div><div class="l">机械键盘音效包</div></div>
+  <div class="stat"><div class="v">16:9 / 9:16 / 1:1</div><div class="l">横屏、竖屏与方形画幅</div></div>
+</div>
+<div class="callout green"><b>一句话结论</b>技能已从 GitHub 克隆安装到 <code>C:\Users\wangs\.workbuddy\skills\typewriter-video</code>，WorkBuddy 技能列表已出现 <code>typewriter-video</code> 且可直接调用；本页即完整中文操作手册，后续直接说「用 typewriter-video 做一段 XX 打字机视频」即可启动。</div>
+<div class="callout gold"><b>适用场景（与王老师现有工作流对应）</b>课程知识点逐字板书、代码/程序演示动画、微课中配合口播的 B-roll 板书、教学要点清单（动画复选框）、论文指导要点展示；与已有的 <code>ai-video-workflow</code>（真人实拍质感）、<code>directing-stickman-videos</code>（火柴人/白板动画）形成互补，本技能专攻「编辑器打字机风格」。</div>
+</section>
+
+<section id="s1">
+<h2><span class="idx">01</span>安装与验证</h2>
+<div class="card">
+<h3>安装位置与来源</h3>
+<table>
+<tr><th style="width:180px">项目</th><th>内容</th></tr>
+<tr><td>来源仓库</td><td><a href="https://github.com/yammaku/typewriter-video">https://github.com/yammaku/typewriter-video</a>（MIT）</td></tr>
+<tr><td>安装路径</td><td><code>C:\Users\wangs\.workbuddy\skills\typewriter-video</code></td></tr>
+<tr><td>技能标识</td><td><code>typewriter-video</code>（display_name 同名，已在技能列表启用）</td></tr>
+<tr><td>运行时要求</td><td>Node.js ≥ 18、npm；本机已验证 Node v22.23.4 / npm 10.9.9</td></tr>
+<tr><td>核心入口</td><td><code>SKILL.md</code>（8 步完整搭建指南）、<code>assets/template/</code>（可直接复制的 Remotion 项目模板）</td></tr>
+</table>
+</div>
+<div class="card">
+<h3>随包文件清单（已核对齐全）</h3>
+<div class="tree">
+<span class="d">typewriter-video/</span>
+├── <span class="f">SKILL.md</span> <span class="c"># 主技能说明（8 步流程）</span>
+├── <span class="f">README.md</span> <span class="c"># 中英双语项目介绍</span>
+├── <span class="f">THIRD_PARTY_LICENSES.md</span>
+├── <span class="d">references/</span>
+│   ├── <span class="f">API.md</span> <span class="c"># 字段、时间线事件、帧成本常量、主题、手绘图层</span>
+│   ├── <span class="f">content-guide.md</span> <span class="c"># 叙事技巧与节奏控制</span>
+│   ├── <span class="f">audio.md</span> <span class="c"># 音效系统与 startFrame 陷阱</span>
+│   └── <span class="f">aroll-sync.md</span> <span class="c"># 旁白 B-roll 编排、时间预算</span>
+└── <span class="d">assets/template/</span>
+    ├── <span class="f">package.json / package-lock.json / tsconfig.json / remotion.config.ts</span>
+    ├── <span class="d">src/</span> <span class="c"># 20 个源码文件（引擎、主题、高亮、演示等）</span>
+    └── <span class="d">public/</span>
+        ├── <span class="f">background.png</span>
+        ├── <span class="d">fonts/</span> <span class="c"># Virgil.woff2 + GeistPixel-Square/Circle.woff2（3 个）</span>
+        └── <span class="d">sounds/</span> <span class="c"># 共 53 个音效文件：29 个 nk-cream WAV + 3 套×8 个 MP3</span>
+</div>
+</div>
+<div class="callout teal"><b>可选增强</b>技能作者在 SKILL.md 中建议同时安装 Remotion 官方技能（<code>github.com/remotion-dev/remotion/tree/main/packages/skills</code>）以获得更深入的框架定制能力；不装也能完整使用本技能。</div>
+</section>
+
+<section id="s2">
+<h2><span class="idx">02</span>五步快速上手</h2>
+<div class="step"><div class="num">1</div><div><h4>复制模板并安装依赖</h4><p>在某个工作目录下执行，生成独立项目（不要把项目建在技能目录内）：</p>
+<pre><code>cp -r "C:/Users/wangs/.workbuddy/skills/typewriter-video/assets/template/" ./my-typewriter-video
+cd ./my-typewriter-video
+npm install</code></pre>
+<p>Windows PowerShell 可用 <code>Copy-Item -Recurse ... ./my-typewriter-video</code>。</p></div></div>
+
+<div class="step"><div class="num">2</div><div><h4>阅读引擎示例，了解全部能力</h4><p>按顺序阅读：<code>src/Typewriter.tsx</code>（自带逐行注释的「活教程」）→ <code>references/API.md</code> → <code>references/content-guide.md</code> → <code>references/audio.md</code>。</p></div></div>
+
+<div class="step"><div class="num">3</div><div><h4>编写打字内容</h4><p>打开 <code>src/Typewriter.tsx</code>，替换 <code>TEXT_SEGMENTS</code> 数组；在组合中设置 <code>theme</code> 与 <code>soundPack</code>：</p>
+<pre><code>const TEXT_SEGMENTS: TextSegment[] = [
+  { text: "AI 正在改变教育", mode: "deliberate" },
+  { text: "\n", mode: "burst" },
+  { text: "关键在于", mode: "burst", ghostText: "如何用好它。" },
+  { text: "让技术服务于人。", mode: "burst", strikeText: "替代教师", strikeDelete: "select" },
+];
+
+&lt;TypewriterText
+  segments={TEXT_SEGMENTS}
+  theme={chalkBlackboardTheme}
+  soundPack="holy-pandas"
+/&gt;</code></pre></div></div>
+
+<div class="step"><div class="num">4</div><div><h4>设置背景与画幅，预览</h4><p>把自己的背景图放到 <code>public/background.png</code>（模板已自带一张，建议模糊深色背景，模板自动加 <code>blur(4px) saturate(0.9)</code>）；在 <code>src/Root.tsx</code> 调整 <code>width</code>/<code>height</code>；然后预览：</p>
+<pre><code>npm run studio    # 打开 Remotion Studio 实时预览</code></pre>
+<p>检查打字节奏、内容是否超出、背景效果，最后把打字结束的位置记为 <code>DURATION_SECONDS</code>（无需手工精算，先填 20s / 50s 粗值再调）。</p></div></div>
+
+<div class="step"><div class="num">5</div><div><h4>渲染导出 MP4</h4><pre><code>npm run render
+# 输出：out/typewriter.mp4
+# 多章节项目可指定 composition：
+npx remotion render &lt;comp-id&gt; out/&lt;name&gt;.mp4</code></pre></div></div>
+<div class="callout"><b>声音提示</b>务必打开声音审片——机械键盘音效是此技能体验的核心；导出后如与口播合成，键盘音量建议压低到 0.2–0.35 作为底噪。</div>
+</section>
+
+<section id="s3">
+<h2><span class="idx">03</span>打字速度与帧成本</h2>
+<p>核心设计思想：<strong>打字速度服务于语义，而非平均分配</strong>。默认帧率 29.97fps（NTSC）。</p>
+<div class="grid2">
+<div class="card">
+<h3>四种模式（mode）</h3>
+<table>
+<tr><th>模式</th><th>速度</th><th>用途</th></tr>
+<tr><td><code>burst</code></td><td>约 2 帧/字</td><td><span class="tag blue">默认约 70%</span>自信、快速，主体内容</td></tr>
+<tr><td><code>normal</code></td><td>约 3 帧/字</td><td>过渡句、连接文字</td></tr>
+<tr><td><code>deliberate</code></td><td>约 5 帧/字 + 前停 3 帧</td><td><span class="tag amber">仅用于关键词</span>制造重量感</td></tr>
+<tr><td><code>thinking</code></td><td>约 2 帧/字 + 前停 14 帧</td><td>抛出观点前的思考停顿</td></tr>
+</table>
+</div>
+<div class="card">
+<h3>标点与结构额外开销</h3>
+<table>
+<tr><th>字符 / 事件</th><th>额外帧</th></tr>
+<tr><td><code>. ! ? 。 ！ ？</code></td><td>+6</td></tr>
+<tr><td><code>"</code> / <code>' ' " "</code></td><td>+8 / +5</td></tr>
+<tr><td><code>, ， 、</code></td><td>+2</td></tr>
+<tr><td><code>: ; ： ；</code></td><td>+3</td></tr>
+<tr><td>换行 <code>\n</code> / 空行 <code>\n\n</code></td><td>4 / 16</td></tr>
+<tr><td>幽灵补全停顿 / 表情选择器</td><td>30 / 20</td></tr>
+</table>
+</div>
+</div>
+<div class="callout gold"><b>帧成本速算</b>做旁白同步时可用 <code>字数 × 模式速度</code> 快速估算；情绪化特效（删除重打、拼音输入法、幽灵补全）会额外叠加 20–40 帧，务必按第 07 节做预算校验。</div>
+</section>
+
+<section id="s4">
+<h2><span class="idx">04</span>功能与字段速查</h2>
+<div class="card">
+<table>
+<tr><th style="width:155px">功能 / 字段</th><th style="width:440px">代码示例</th><th>说明</th></tr>
+<tr><td><b>幽灵补全</b><br><code>ghostText</code></td><td><code>{ text: "paragraph. ", mode: "burst", ghostText: "So we use ghost text." }</code></td><td>灰色自动补全预览 → 停顿 → Tab 接受，暗示「意料之中」</td></tr>
+<tr><td><b>删除重打</b><br><code>strikeText</code><br><code>strikeDelete</code></td><td><code>{ text: "a framework", mode: "burst", strikeText: "something", strikeDelete: "select" }</code></td><td><code>backspace</code> 逐字退格（犹豫感）／<code>select</code> 蓝色选中一次清空（决绝反转）</td></tr>
+<tr><td><b>表情选择器</b><br><code>emojiPicker</code></td><td><code>{ text: "😤", mode: "normal", emojiPicker: true }</code></td><td>输入 <code>:fr</code> 弹出筛选面板，命中唯一后采纳；内置 50 个表情</td></tr>
+<tr><td><b>文件标签切换</b><br><code>file</code></td><td><code>{ text: "import React\n", mode: "burst", file: "app/page.tsx" }</code></td><td>切换编辑器标签、更新标题栏，各文件内容独立保留；章节换场＝「擦黑板」</td></tr>
+<tr><td><b>语法高亮</b><br><code>language</code></td><td><code>{ text: "export default ...\n", mode: "burst", language: "tsx" }</code></td><td>VS Code Dark+ 配色，支持 <code>tsx / ts / javascript / bash / markdown / css</code></td></tr>
+<tr><td><b>光标跳转插入</b><br><code>insertAt</code></td><td><code>{ text: "'use cache'\n", mode: "thinking", insertAt: { line: 0, col: 0 } }</code></td><td>跳到指定行列补字，用于「啊，补一句免责声明」的拟人化桥段</td></tr>
+<tr><td><b>中文输入法</b><br><code>imeInput</code></td><td><code>{ text: "这是拼音模式", mode: "normal", imeInput: true }</code></td><td>默认「吐字」模式（逐字干净快速）；设为 true 开启「拼音→候选栏→选字」表演模式</td></tr>
+<tr><td><b>内嵌图片</b><br><code>image</code></td><td><code>{ text: "预览：\n", mode: "normal", image: { src: "s.png", heightLines: 5, animation: "fade" } }</code></td><td>随文字流滚动；支持单图、多图并排 <code>items</code>，动画 <code>fade / slide-up / scale</code></td></tr>
+<tr><td><b>图片堆叠</b><br><code>imageStack</code></td><td><code>{ text: "标题：\n", mode: "normal", imageStack: { images: ["a.png","b.png"], heightLines: 8, intervalFrames: 8 } }</code></td><td>纸堆翻页般逐张叠加（±5° 随机旋转、±15px 偏移）</td></tr>
+<tr><td><b>动画复选框</b><br><code>checkbox</code></td><td><code>{ text: "- [ ] 第一步\n", mode: "burst", checkbox: { checkAfterFrames: 20 } }</code></td><td><code>[ ]</code> → <code>[✓]</code> 弹簧弹出（绿色），适合总结清单</td></tr>
+<tr><td><b>绝对定时</b><br><code>delayFrames</code></td><td><code>{ text: "关键结论", mode: "burst", delayFrames: 90 }</code></td><td>等到第 90 帧才开始打字，用于对齐旁白；见第 07 节</td></tr>
+<tr><td><b>手绘图层</b><br><span class="tag amber">Beta</span></td><td><code>&lt;ExcalidrawCanvas elements={elements} theme={theme} /&gt;</code></td><td>rough.js 手绘矩形/椭圆/菱形/箭头/折线/自由画/文字，笔画描边动画；可叠加 <code>TypewriterOverlay</code></td></tr>
+</table>
+</div>
+<div class="callout red"><b>中文教学视频的 IME 使用建议</b>「吐字」模式适合旁白与清单（干净、不拖节奏）；拼音模式是「表演」，只挑每章 1 个主题锚点词（≤4 字，最好 1–2 字），推荐 <code>mode: "burst", imeInput: true, imePauseFrames: 8</code>，既显字感又不拖沓。</div>
+</section>
+
+<section id="s5">
+<h2><span class="idx">05</span>主题与音效包</h2>
+<div class="grid2">
+<div class="card">
+<h3>8 套视觉主题（<code>theme</code> 属性）</h3>
+<table>
+<tr><th>主题变量</th><th>风格</th></tr>
+<tr><td><code>ivoryTheme</code></td><td>象牙（默认）</td></tr>
+<tr><td><code>darkEditorTheme</code></td><td>暗色编辑器</td></tr>
+<tr><td><code>chalkBlackboardTheme</code></td><td>粉笔黑板 <span class="tag green">教学推荐</span></td></tr>
+<tr><td><code>paperNotebookTheme</code></td><td>纸质笔记本</td></tr>
+<tr><td><code>retroTerminalTheme</code></td><td>复古终端</td></tr>
+<tr><td><code>spotlightTheme</code></td><td>macOS 聚光灯</td></tr>
+<tr><td><code>lcdTerminalTheme</code></td><td>液晶终端（含 LCD 机框）</td></tr>
+<tr><td><code>pixelArtTheme</code></td><td>像素风</td></tr>
+</table>
+<p style="font-size:13px;color:var(--ink2);margin:8px 0 0">用法：<code>import { chalkBlackboardTheme } from "./themes";</code> 再传给 <code>&lt;TypewriterText theme={...} /&gt;</code>。粉笔/纸质/终端主题自动隐藏 macOS 标题栏（<code>showChrome: false</code>）。</p>
+</div>
+<div class="card">
+<h3>4 套机械键盘音效（<code>soundPack</code> 属性）</h3>
+<table>
+<tr><th>值</th><th>手感</th><th>映射</th></tr>
+<tr><td><code>"nk-cream"</code>（默认）</td><td>顺滑线性</td><td>逐字母 WAV（29 个）</td></tr>
+<tr><td><code>"holy-pandas"</code></td><td>段落触感</td><td>按键盘行 8 个 MP3</td></tr>
+<tr><td><code>"cream-travel"</code></td><td>奶油长行程</td><td>同上</td></tr>
+<tr><td><code>"turquoise"</code></td><td>Tealio 线性</td><td>同上</td></tr>
+</table>
+<p style="font-size:13px;color:var(--ink2);margin:8px 0 0">行映射：R0 数字行、R1 上字母行、R2 主行（中文/表情回退至此）、R3 下字母行、R4 底行；另有独立的空格、回车、退格音。</p>
+</div>
+</div>
+<div class="callout"><b>音量参考</b>普通按键 0.50–0.60（每击 ±0.05 随机抖动）、空格 0.45–0.55、回车 0.50–0.60、Tab 接受幽灵文本 0.35–0.40；退格 0.45。</div>
+</section>
+
+<section id="s6">
+<h2><span class="idx">06</span>画幅与配置</h2>
+<div class="card">
+<table>
+<tr><th>画幅</th><th>width × height</th><th>适用</th><th>备注</th></tr>
+<tr><td><b>16:9（默认）</b></td><td><code>1920 × 1080</code></td><td>YouTube / 课程视频 / 横屏微课</td><td>标准配置</td></tr>
+<tr><td>9:16</td><td><code>1080 × 1920</code></td><td>视频号 / 抖音 / Shorts</td><td>需同时改 <code>EditorWindow.tsx</code> 宽度与 <code>TypewriterText.tsx</code> 的 <code>CHARS_PER_LINE</code></td></tr>
+<tr><td>1:1</td><td><code>1080 × 1080</code></td><td>朋友圈 / 方形社媒</td><td>同上</td></tr>
+<tr><td>5K B-roll</td><td><code>5120 × 2880</code></td><td>导入 FCP 做 4K 二次构图</td><td>用 <code>Canvas5K</code> 包裹，仅用于 A-roll 同步</td></tr>
+</table>
+<p style="font-size:13px;color:var(--ink2)">修改位置：<code>src/Root.tsx</code> 的 <code>&lt;Composition width={...} height={...} fps={30000/1001} /&gt;</code>。自动换行上限见 <code>TypewriterText.tsx</code> 中的 <code>CHARS_PER_LINE</code>；行高 44px、字符宽约 15.6px。</p>
+</div>
+</section>
+
+<section id="s7">
+<h2><span class="idx">07</span>旁白同步（A-roll B-roll 编排）</h2>
+<div class="callout teal"><b>核心定位</b>把打字机当作「老师边讲边写的黑板」：屏幕文字是旁白的<strong>简化回声</strong>，不是另一句同义改写。观众一边听、一边读，文字不同步会造成认知短路。</div>
+
+<div class="grid2">
+<div class="card">
+<h3>五大编排原则</h3>
+<ol>
+<li><b>语音匹配</b>：说「AI 正在制造一场财富转移」→ 板书敲同一句；说长句时可精简为关键词。</li>
+<li><b>J-Cut 画面先完成</b>：板书提前 0.3–0.5s 起打，并在讲完该短语前打完。</li>
+<li><b>密度 ≈ 每 5 秒一条</b>：最大空白 6 秒，光标单独闪烁不超过 5 秒。</li>
+<li><b>板书独立可读</b>：暂停画面也像一页 PPT，人名/书名/具体指代要写全；论证过程逐步搭，不要只甩结论。</li>
+<li><b>快速揭示</b>：讲者切场前列清单，全部 <code>burst</code> 一口气弹出，条目间不加 <code>delayFrames</code>。</li>
+</ol>
+</div>
+<div class="card">
+<h3>锚点公式与时间预算</h3>
+<pre><code>const FPS = 30000 / 1001;          // 29.97fps
+const s = (sec) =&gt; Math.round(sec * FPS);
+
+// 精确锚点：让文字在讲完短语时刚好打完
+delayFrames = s(phrase_end) - typing_cost;
+
+// 快速起稿：提前 0.5s 起打
+delayFrames: s(speech_start - 0.5 - OFFSET)</code></pre>
+<p style="font-size:13.5px"><b>ANCHOR / FLOW 规则</b>：只在每个叙事节拍的<strong>第一条</strong>设置 <code>delayFrames</code>（相邻锚点间隔 ≥3s），同节拍后续条目不设，否则光标会在句中僵住。</p>
+<p style="font-size:13.5px;margin-bottom:0"><b>渲染前必检</b>：<code>字数 × 速度 &lt; 到下一锚点的帧数</code>（OVERRUN 超限／LONG WAIT 空等 &gt;3s）。50 段以上用脚本遍历校验，不要心算。</p>
+</div>
+</div>
+<div class="callout gold"><b>多章节防漂移</b>长视频（10 分钟以上）拆成每章独立 Composition，使用 <code>frameAt(终点) − frameAt(起点)</code> 的「边界相减法」计算每章帧数；<strong>不要用 <code>Math.ceil(FPS * seconds)</code></strong>（会单向累积漂移）。预览时把 A-roll 音频放进 <code>public/aroll.mp3</code> 建一个带 <code>&lt;Audio&gt;</code> 的预览 Composition；最终导出 B-roll 时不要带 A-roll 音频，交给剪辑软件合成。</div>
+</section>
+
+<section id="s8">
+<h2><span class="idx">08</span>叙事技巧（像导演一样编排）</h2>
+<div class="grid3">
+<div class="card"><h4>删除重打 = 最强叙事工具</h4><p style="font-size:13.5px">被删掉的字不是废字，它自带意义。<strong>「带删除词的句子」和「改完后的句子」必须各自成立</strong>，两者之间的落差才是剧情反转。</p>
+<pre style="font-size:11.5px">{ text: "It's ", mode: "burst" },
+{ text: "storytelling",
+  strikeText: "not just code",
+  strikeDelete: "select",
+  mode: "deliberate" }</pre>
+<p style="font-size:12.5px;color:var(--ink2);margin:0">先读成「不只是代码」→ 蓝色划掉 → 变成「是叙事」。一条视频用 1–2 次即可。</p></div>
+<div class="card"><h4>幽灵补全 = 制造预期</h4><p style="font-size:13.5px">灰色补全暗示「这太好猜了，连编辑器都替你想到了」，适合观众吐槽、反问、必然结论。</p>
+<pre style="font-size:11.5px">{ text: "又来", ghostText: "制造焦虑了？" }
+{ text: "谁不", ghostText: "想？" }
+{ text: "人的", ghostText: "价值在哪儿？" }</pre>
+<p style="font-size:12.5px;color:var(--ink2);margin:0">打 2–3 个字，其余交给灰色预览 + Tab。</p></div>
+<div class="card"><h4>节奏与「啊，补一句」</h4><p style="font-size:13.5px">快 <code>burst</code> → 慢 <code>deliberate</code> → 停 <code>thinking</code> → 再快，段落短（2–3 句），首行要抓人，末句用 <code>deliberate</code> + emoji 收尾。</p>
+<p style="font-size:13.5px">用 <code>insertAt</code> 让打字机「回过头」在主标题后补一句 <code>（非投资建议）</code>，制造拟人化的会心一笑。</p></div>
+</div>
+</section>
+
+<section id="s9">
+<h2><span class="idx">09</span>故障排查</h2>
+<div class="card">
+<table>
+<tr><th style="width:200px">症状</th><th>原因与处理</th></tr>
+<tr><td>找不到 <code>key_a.wav</code> 等音效</td><td>默认 <code>nk-cream</code> 的 29 个逐字母 WAV 缺失。可从 <code>cjlangan/MechSim</code> 的 <code>audio/nk-cream/</code> 补齐并重命名为 <code>key_&lt;字母&gt;.wav</code>，另加 <code>space.wav / enter.wav / backspace.wav</code>。</td></tr>
+<tr><td>切换 <code>holy-pandas</code> 等音效无声</td><td>对应子目录为空。每套应有 8 个 MP3：<code>GENERIC_R0–R4.mp3 + SPACE/ENTER/BACKSPACE.mp3</code>，从 MechSim 对应目录复制。</td></tr>
+<tr><td>LCD / 像素主题字体异常</td><td>缺少 <code>public/fonts/GeistPixel-Square.woff2</code> 与 <code>GeistPixel-Circle.woff2</code>（Vercel geist-font 1.4.01 发布包）；手绘图层需 <code>Virgil.woff2</code>。<b>本安装已核对三个字体齐全。</b></td></tr>
+<tr><td>声音比画面早了 <code>startFrame</code> 帧</td><td>经典陷阱：<code>&lt;Sequence from&gt;</code> 使用全局帧，必须写 <code>from={startFrame + event.frame}</code>，不能直接写 <code>event.frame</code>。</td></tr>
+<tr><td>渲染时音频丢失</td><td>音频组件必须<strong>无条件挂载</strong>，不可用 <code>if (frame &gt; X) return null</code> 条件跳过 <code>&lt;Audio&gt;</code>。</td></tr>
+<tr><td>切到 9:16 后文字换行错乱</td><td>同步调整 <code>EditorWindow.tsx</code> 宽度与 <code>TypewriterText.tsx</code> 的 <code>CHARS_PER_LINE</code>。</td></tr>
+<tr><td>Studio 只显示默认合成</td><td>多章节必须在 <code>Root.tsx</code> 把每章注册为独立 <code>&lt;Composition&gt;</code>，再在 Studio 左侧下拉切换。</td></tr>
+</table>
+</div>
+</section>
+
+<section id="s10">
+<h2><span class="idx">10</span>调用话术与文件索引</h2>
+<div class="card">
+<h3>给 AI Agent 的直接指令模板</h3>
+<pre><code>用 typewriter-video 技能制作一段 60 秒的打字机板书视频：
+- 主题：「字符型与布尔型」课堂导入（可贴入讲义要点或口播稿）
+- 画幅：16:9（1920×1080），主题：chalkBlackboard，音效：nk-cream
+- 中文用「吐字」模式，仅关键词「布尔型」用拼音模式强调
+- 结尾用动画复选框列 3 条本节小结
+- 先出 src/Typewriter.tsx 的内容让我确认，再 npm run studio 预览</code></pre>
+<p class="tag teal">提示</p> <span style="font-size:13.5px">若要做配合已有口播音频的板书，请额外给出词级字幕时间戳（或音频文件），并要求「按 A-roll 同步模式，先做 30–60 秒样片确认节奏再扩展全片」。</span>
+</div>
+<div class="card">
+<h3>原始文档索引（英文原版，可按需查阅）</h3>
+<table>
+<tr><th>文件</th><th>内容</th></tr>
+<tr><td><code>SKILL.md</code></td><td>安装后 8 步流程、功能速查、资源修复命令</td></tr>
+<tr><td><code>references/API.md</code></td><td>TextSegment 全字段、时间线事件、帧成本常量、主题、手绘图层</td></tr>
+<tr><td><code>references/content-guide.md</code></td><td>叙事技巧、删除重打哲学、IME 位置策略、节奏</td></tr>
+<tr><td><code>references/audio.md</code></td><td>音效系统、startFrame 陷阱、音量规范</td></tr>
+<tr><td><code>references/aroll-sync.md</code></td><td>B-roll 编排、时间预算、多章节帧计算、5K 输出</td></tr>
+</table>
+<p style="font-size:13px;color:var(--ink2)">在线版本：<a href="https://github.com/yammaku/typewriter-video#documentation--%E6%96%87%E6%A1%A3">github.com/yammaku/typewriter-video · Documentation</a></p>
+</div>
+<footer>本中文说明依据技能包 v1.1（SKILL.md 与 4 份 references）整理，安装状态与资源清单于 2026-12-24 实测核对。生成文件：Typewriter-Video-Skill-中文使用说明.html</footer>
+</section>
+</main>
+</div>
+</body>
+</html>

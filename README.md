@@ -14,3 +14,14 @@
 - **安装**：将 `bestpaper-writing/` 复制到 `~/.workbuddy/skills/`、`~/.claude/skills/` 或 `~/.agents/skills/`，重启 Agent 即可
 - **中文说明**：`Best-Paper-Writing-Skill-中文使用说明.html`（离线单页网页）
 - **配套资源**：`bestpaper-writing/assets/intake_form.html`（中文离线信息表）、`bestpaper-writing/repo-extras/template/CVPR2027/`（官方 LaTeX 模板）、`bestpaper-writing/scripts/`（检查器，需 Python 3）
+
+### typewriter-video（v1.1）
+
+VS Code 风格打字机动画视频生成技能：逐字出现 + 机械键盘音效，支持 4 种打字节奏、幽灵补全、删除重打、中文吐字/拼音输入法、内嵌图片、动画复选框、手绘图层（Beta）、8 套主题、4 套音效包、16:9/9:16/1:1 与旁白逐帧同步（A-roll）。基于 Remotion。
+
+- **目录**：`typewriter-video/`（入口为 `typewriter-video/SKILL.md`）
+- **上游**：https://github.com/yammaku/typewriter-video
+- **许可**：MIT，详见 `typewriter-video/THIRD_PARTY_LICENSES.md`
+- **安装**：将 `typewriter-video/` 复制到 `~/.workbuddy/skills/`、`~/.claude/skills/` 或 `~/.agents/skills/`，重启 Agent 即可
+- **中文说明**：`Typewriter-Video-Skill-中文使用说明.html`（离线单页网页）
+- **配套资源**：`typewriter-video/assets/template/`（完整 Remotion 项目模板，含 53 个音效与 3 个字体）
