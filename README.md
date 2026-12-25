@@ -41,7 +41,7 @@ VS Code 风格打字机动画视频生成技能：逐字出现 + 机械键盘音
 
 科研工作流技能集，把研究任务拆成「可以核验、可以交接、可以继续推进」的一步：研究问题 → 文献 → 证据 → 设计 → 写作 → 核验 → 投稿。共 22 个 Skill（4 个对外入口 + 18 个内部模块），包含 674 条知识原子、225 条运行公理、192 个案例与反例、340 条行为合同；每次只选一个主流程，不清楚就停下问，不编造文献、数据或 DOI。
 
-- **目录**：`rw-research-skill/skills/rw-*/`（4 个对外入口：`rw-research-router`、`rw-paper-extractor`、`rw-research-referee`、`rw-phd-write`，入口文件为各自目录下的 `SKILL.md`）
+- **目录**：`rw-research-skill/rw-*/`（4 个对外入口：`rw-research-router`、`rw-paper-extractor`、`rw-research-referee`、`rw-phd-write`，入口文件为各自目录下的 `SKILL.md`）
 - **上游**：https://github.com/ozrwayne/rw-research-skill
 - **许可**：Apache-2.0
 - **安装**：将 22 个 `rw-*/` 目录复制到 `~/.workbuddy/skills/`、`~/.claude/skills/` 或 `~/.agents/skills/`，新建一次对话即可
