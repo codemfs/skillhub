@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>writing-dna-skill 中文操作手册 · 写作蒸馏器</title>
+<style>
+:root{
+  --bg:#f5f7fb; --card:#ffffff; --ink:#1f2636; --ink2:#556074; --line:#e3e8f2;
+  --brand:#3f5bd8; --brand-deep:#2d3348; --gold:#e89a17; --green:#16803c;
+  --red:#cf3a3d; --warn:#b67400; --soft:#eef2ff; --soft-gold:#fff6e6;
+  --radius:12px; --shadow:0 2px 10px rgba(32,45,80,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:Consolas,"Cascadia Mono","Courier New",monospace;font-size:.9em;background:#edf1f8;color:#243252;padding:1px 5px;border-radius:4px;word-break:break-word}
+pre{background:#1e2536;color:#e8edf8;border-radius:10px;padding:14px 16px;overflow:auto;line-height:1.6;margin:12px 0;font-size:13px}
+pre code{background:none;color:inherit;padding:0;font-size:13px}
+.layout{display:flex;max-width:1440px;margin:0 auto}
+aside{width:262px;flex:0 0 262px;position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 14px 30px;background:#fff;border-right:1px solid var(--line)}
+.brand{display:flex;gap:10px;align-items:center;padding:0 8px 16px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.brand .mark{width:36px;height:36px;flex:0 0 36px;border-radius:9px;background:linear-gradient(135deg,#3f5bd8,#6b7ef0);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:-1px}
+.brand b{display:block;font-size:14px;line-height:1.3}
+.brand span{font-size:11px;color:var(--ink2)}
+.toc-label{font-size:11px;font-weight:700;letter-spacing:.1em;color:#8b95a8;padding:6px 10px;text-transform:uppercase}
+nav a{display:block;padding:7px 10px;border-radius:7px;color:var(--ink2);font-size:13px;line-height:1.4;margin:1px 0}
+nav a:hover{background:#f2f5fc;color:var(--brand);text-decoration:none}
+nav a.active{background:var(--soft);color:var(--brand);font-weight:700}
+nav a .n{display:inline-block;width:22px;color:#9aa5b9;font-weight:700;font-size:11px}
+main{flex:1;min-width:0;padding:0 42px 80px}
+.hero{background:linear-gradient(135deg,#2d3348 0%,#38487e 60%,#3f5bd8 100%);color:#fff;border-radius:0 0 18px 18px;padding:40px 44px 36px;margin:0 -42px 32px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:280px;height:280px;border-radius:50%;border:1px solid rgba(255,255,255,.14);box-shadow:0 0 0 55px rgba(255,255,255,.04)}
+.hero .eyebrow{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.14em;background:rgba(255,255,255,.16);padding:4px 11px;border-radius:99px;margin-bottom:14px}
+.hero h1{margin:0 0 10px;font-size:30px;line-height:1.3;letter-spacing:.3px}
+.hero .sub{font-size:15px;opacity:.92;max-width:780px;margin:0 0 18px}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px}
+.hero .chip{font-size:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);padding:4px 11px;border-radius:99px}
+section{margin:0 0 42px;scroll-margin-top:20px}
+h2{font-size:21px;margin:0 0 14px;padding-bottom:9px;border-bottom:2px solid var(--line);display:flex;align-items:center;gap:10px;color:var(--brand-deep)}
+h2 .idx{background:var(--brand);color:#fff;font-size:12px;width:26px;height:26px;border-radius:7px;display:inline-grid;place-items:center;flex:0 0 26px}
+h3{font-size:16px;margin:22px 0 10px;color:var(--brand-deep)}
+h4{font-size:14px;margin:14px 0 6px;color:var(--brand)}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:5px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.callout{border-left:4px solid var(--brand);background:var(--soft);padding:13px 16px;border-radius:0 9px 9px 0;margin:14px 0;font-size:14px}
+.callout.gold{border-color:var(--gold);background:var(--soft-gold)}
+.callout.green{border-color:var(--green);background:#eefaf2}
+.callout.red{border-color:var(--red);background:#fdf0f0}
+.callout b{display:block;margin-bottom:3px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0;background:#fff;border-radius:9px;overflow:hidden;border:1px solid var(--line)}
+th{background:#f0f3fb;color:var(--brand-deep);text-align:left;font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:9px 12px;border-bottom:1px solid #edf0f7;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#fafbff}
+.codebox{position:relative}
+.codebox .copy{position:absolute;right:10px;top:8px;background:#33405d;color:#dce4f5;border:1px solid #4b5b80;border-radius:6px;font-size:11px;padding:3px 9px;cursor:pointer;font-family:inherit}
+.codebox .copy:hover{background:#4b5b80;color:#fff}
+.codebox pre{padding-top:34px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:5px;margin-right:6px;vertical-align:1px}
+.tag.red{background:#fde9e9;color:var(--red)}
+.tag.amber{background:#fff2d9;color:var(--warn)}
+.tag.blue{background:#e8eeff;color:var(--brand)}
+.tag.green{background:#e4f6ea;color:var(--green)}
+.tag.gray{background:#eef1f6;color:#66718a}
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow)}
+.stat .v{font-size:24px;font-weight:800;color:var(--brand);line-height:1.25}
+.stat .l{font-size:12px;color:var(--ink2);margin-top:4px}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.step{background:#fff;border:1px solid var(--line);border-top:3px solid var(--brand);border-radius:9px;padding:11px 12px;box-shadow:var(--shadow)}
+.step .sn{font-size:11px;font-weight:800;color:var(--brand);letter-spacing:.05em}
+.step .st{font-size:13.5px;font-weight:700;margin:2px 0 4px}
+.step .sd{font-size:12px;color:var(--ink2);line-height:1.55}
+.step.opt{border-top-color:var(--gold)}
+.step.opt .sn{color:var(--gold)}
+.principle{background:#fff;border:1px solid var(--line);border-radius:10px;padding:15px 16px;box-shadow:var(--shadow)}
+.principle .pn{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.06em}
+.principle h4{margin:3px 0 6px;font-size:15px}
+.principle p{margin:0;font-size:13px;color:var(--ink2)}
+details{border:1px solid var(--line);border-radius:9px;background:#fff;margin:8px 0;box-shadow:var(--shadow)}
+summary{cursor:pointer;padding:12px 16px;font-weight:700;font-size:14px;color:var(--brand-deep);list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";color:var(--brand);font-size:18px;font-weight:400}
+details[open] summary::after{content:"－"}
+details .body{padding:0 16px 14px;border-top:1px solid #f0f2f8;font-size:13.5px}
+.tree{background:#1e2536;color:#d7e2f7;border-radius:10px;padding:15px 18px;font:12.5px/1.65 Consolas,monospace;overflow:auto;white-space:pre}
+.footer{text-align:center;font-size:12px;color:#8b95a8;border-top:1px solid var(--line);padding-top:20px}
+.backtop{position:fixed;right:22px;bottom:22px;width:40px;height:40px;border-radius:50%;background:var(--brand);color:#fff;border:none;font-size:18px;cursor:pointer;box-shadow:0 4px 14px rgba(63,91,216,.35);display:none}
+@media(max-width:1020px){
+  .layout{display:block} aside{position:static;width:100%;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+  nav{display:flex;flex-wrap:wrap;gap:3px} nav a{padding:5px 9px} .brand{padding-bottom:10px;margin-bottom:8px}
+  main{padding:0 18px 60px} .hero{margin:0 -18px 24px;padding:28px 22px} .hero h1{font-size:24px}
+  .grid2,.grid3,.grid4,.flow{grid-template-columns:1fr}
+}
+@media print{aside,.backtop,.copy{display:none} main{padding:0} .hero{border-radius:0;margin:0 0 20px;color:#111;background:#fff;border:1px solid #ccc} .hero p,.hero .chip{color:#333}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">
+    <div class="mark">WD</div>
+    <div><b>writing-dna-skill</b><span>写作蒸馏器 · 中文操作手册</span></div>
+  </div>
+  <div class="toc-label">目录导航</div>
+  <nav id="toc">
+    <a href="#s0"><span class="n">00</span>结论与快速上手</a>
+    <a href="#s1"><span class="n">01</span>安装信息与文件清单</a>
+    <a href="#s2"><span class="n">02</span>它是什么 / 适用场景</a>
+    <a href="#s3"><span class="n">03</span>六层模型与语言规则</a>
+    <a href="#s4"><span class="n">04</span>完整蒸馏流程 Step 1–7</a>
+    <a href="#s5"><span class="n">05</span>目录结构与元数据规范</a>
+    <a href="#s6"><span class="n">06</span>按 DNA 写作的硬性步骤</a>
+    <a href="#s7"><span class="n">07</span>去 AI 味规则集</a>
+    <a href="#s8"><span class="n">08</span>质量标准与自检清单</a>
+    <a href="#s9"><span class="n">09</span>授权与使用边界</a>
+    <a href="#s10"><span class="n">10</span>可直接复制的提示词</a>
+    <a href="#s11"><span class="n">11</span>常见问题 FAQ</a>
+  </nav>
+</aside>
+<main>
+
+<div class="hero">
+  <div class="eyebrow">SKILL 中文操作手册 · 已安装并启用</div>
+  <h1>writing-dna-skill · 写作蒸馏器</h1>
+  <p class="sub">从至少 20 篇完整文章蒸馏可复用的「写作 DNA」——语言、结构、选题、素材、认知框架与视觉风格，再按这套规则稳定复刻风格，最后清理 AI 痕迹。</p>
+  <div class="chips">
+    <span class="chip">中文名：写作蒸馏器.skill</span>
+    <span class="chip">英文名：writing-dna-skill</span>
+    <span class="chip">安装位置：用户级技能目录</span>
+    <span class="chip">授权：PolyForm Noncommercial 1.0.0</span>
+  </div>
+</div>
+
+<section id="s0">
+  <h2><span class="idx">00</span>结论与快速上手</h2>
+  <div class="callout green">
+    <b>一句话结论</b>
+    这个技能不是「给几篇例文照着写」的提示词，而是一套<strong>先蒸馏、再复刻、后去 AI 味</strong>的完整流程。最容易出错的两点：语料少于 20 篇完整文章；写作时只读 <code>Writing-DNA.md</code> 而不读四份分层产物和 5 篇原文。
+  </div>
+  <div class="grid4">
+    <div class="stat"><div class="v">≥ 20 篇</div><div class="l">完整文章语料（硬门槛）</div></div>
+    <div class="stat"><div class="v">L1–L6</div><div class="l">六个分析层次</div></div>
+    <div class="stat"><div class="v">5 份</div><div class="l">蒸馏产物（4 分层 + 1 整合）</div></div>
+    <div class="stat"><div class="v">5 篇</div><div class="l">每次写作前必读的原文</div></div>
+  </div>
+  <h3>三步开始使用</h3>
+  <div class="flow">
+    <div class="step"><div class="sn">STEP 1 · 备料</div><div class="st">建立语料库</div><div class="sd">把目标作者/账号至少 20 篇完整文章存为 <code>.md</code> 或 <code>.txt</code>，放入 <code>raw/</code>，尽量覆盖不同时期与体裁；有配图一并保留。</div></div>
+    <div class="step"><div class="sn">STEP 2 · 蒸馏</div><div class="st">生成写作 DNA</div><div class="sd">调用 <code>writing-dna-skill</code>，输出 <code>语言DNA.md</code>、<code>文章结构模板.md</code>、<code>写作视角与认知框架.md</code>、<code>视觉风格指南.md</code>、<code>Writing-DNA.md</code>。</div></div>
+    <div class="step"><div class="sn">STEP 3 · 复刻</div><div class="st">读全量产物后写作</div><div class="sd">每次写作前读完全部 5 份产物 + 5 篇最相关原文，按规则写作，最后用 <code>lieflat-less-ai-tone</code> 清理 AI 痕迹。</div></div>
+  </div>
+  <div class="codebox"><button class="copy">复制</button><pre><code>请使用 writing-dna-skill，蒸馏分析这个目录里的所有文章：
+D:\你的路径\作者名称\raw\</code></pre></div>
+</section>
+
+<section id="s1">
+  <h2><span class="idx">01</span>安装信息与文件清单</h2>
+  <div class="card">
+    <table>
+      <tr><th style="width:150px">项目</th><th>内容</th></tr>
+      <tr><td>技能名称</td><td><code>writing-dna-skill</code>（显示名「写作蒸馏器.skill」，Codex 显示名「写作蒸馏器」）</td></tr>
+      <tr><td>来源仓库</td><td><a href="https://github.com/larashero3-dotcom/writing-dna-skill" target="_blank">https://github.com/larashero3-dotcom/writing-dna-skill</a></td></tr>
+      <tr><td>安装路径</td><td><code>C:\Users\wangs\.workbuddy\skills\writing-dna-skill\</code></td></tr>
+      <tr><td>安装级别</td><td>用户级（跨所有项目可用）</td></tr>
+      <tr><td>当前状态</td><td><span class="tag green">已安装</span><span class="tag green">已被 WorkBuddy 识别并启用</span></td></tr>
+      <tr><td>随附子技能</td><td><code>skills/lieflat-less-ai-tone/SKILL.md</code>（去 AI 味规则集，随仓库一起安装，无需额外操作）</td></tr>
+      <tr><td>触发方式</td><td>在对话中直接说「使用 writing-dna-skill」或「用写作蒸馏器分析……」，也可通过 <code>@writing-dna-skill</code> 引用</td></tr>
+    </table>
+  </div>
+  <h3>安装目录结构</h3>
+  <div class="tree">writing-dna-skill/
+├── SKILL.md                          # 主流程与全部硬性规则（核心文件）
+├── README.md / README.en.md          # 中英文说明
+├── LICENSE / NOTICE                  # PolyForm Noncommercial 1.0.0 及声明
+├── agents/openai.yaml                # Codex 展示名与默认提示词
+├── references/workflow.en.md         # 英文产物命名与表达规范
+├── docs/
+│   ├── usage-boundaries.md           # 使用边界与伦理约束
+│   └── release-checklist.md          # 发布前检查清单
+├── templates/author-corpus/
+│   ├── zh/                           # 中文模板（5 份产物 + schema + raw/）
+│   └── en/                           # 英文模板（5 份产物 + schema + raw/）
+├── skills/lieflat-less-ai-tone/
+│   └── SKILL.md                      # 去 AI 味白名单规则（11 条）
+└── examples/format-only/             # 仅演示目录格式，非真实蒸馏效果</div>
+  <div class="callout gold"><b>关于 examples/format-only/</b>这个目录只用来演示文件夹格式，文章数量极少，<strong>不能</strong>用它评估技能效果，也不要把少量短文当成真实蒸馏语料。</div>
+</section>
+
+<section id="s2">
+  <h2><span class="idx">02</span>它是什么 / 适用场景</h2>
+  <div class="grid2">
+    <div class="principle"><div class="pn">核心思路</div><h4>先拆成规则，再指导写作</h4><p>不靠「凭感觉模仿语气」，而是把一批完整文章系统拆解为可记录、可复用、可检查的规则集；写作前让 agent 重新读取这些规则，从而更稳定地复刻目标风格。</p></div>
+    <div class="principle"><div class="pn">解决什么问题</div><h4>摆脱「照这个风格写」的失真</h4><p>只给几篇例文，agent 往往只抓到表面语气。蒸馏能同时覆盖「怎么写」「怎么想」「怎么呈现」，做到文字、观点组织与视觉版式都接近。</p></div>
+  </div>
+  <h3>适合做什么</h3>
+  <table>
+    <tr><th style="width:170px">场景</th><th>说明</th></tr>
+    <tr><td>沉淀个人写作资产</td><td>分析自己过去的一批文章，形成可复用的个人 Writing DNA</td></tr>
+    <tr><td>分析公开账号风格</td><td>公众号、博客、Newsletter、专栏、小红书/微博图文等</td></tr>
+    <tr><td>风格对比研究</td><td>对比不同作者在同一议题上的切入角度与表达差异</td></tr>
+    <tr><td>稳定 Agent 写作</td><td>给 AI 提供结构化的风格上下文，提高多篇文章的一致性</td></tr>
+  </table>
+  <div class="callout red"><b>不适合做什么</b>不要用于冒充作者本人、误导读者以为文章出自原作者，或侵犯他人版权；付费/私密内容需先确认处理与存储权限；商业写作、付费服务或产品集成需要另行取得商业授权（见第 09 节）。</div>
+</section>
+
+<section id="s3">
+  <h2><span class="idx">03</span>六层模型与语言规则</h2>
+  <table>
+    <tr><th style="width:110px">层次</th><th style="width:190px">分析对象</th><th style="width:250px">提取方法</th><th>中文产物</th></tr>
+    <tr><td><span class="tag blue">L1 表层语言</span></td><td>词频、句长、标点、修辞</td><td>脚本统计</td><td><code>语言DNA.md</code></td></tr>
+    <tr><td><span class="tag blue">L2 文章结构</span></td><td>开头 hook、正文架构、结尾收束</td><td>人工标注</td><td><code>文章结构模板.md</code></td></tr>
+    <tr><td><span class="tag blue">L3 选题逻辑</span></td><td>发布时机、切入角度、话题优先级</td><td>归纳分类</td><td><code>写作视角与认知框架.md</code></td></tr>
+    <tr><td><span class="tag blue">L4 素材策略</span></td><td>引用来源、权威对象、数据与截图用法</td><td>阅读归纳</td><td><code>写作视角与认知框架.md</code></td></tr>
+    <tr><td><span class="tag blue">L5 认知框架</span></td><td>世界观、价值判断、核心假设</td><td>深度阅读</td><td><code>写作视角与认知框架.md</code></td></tr>
+    <tr><td><span class="tag blue">L6 视觉风格</span></td><td>配图策略、排版格式、字体层级、色彩</td><td>图文统计 + 截图采样</td><td><code>视觉风格指南.md</code></td></tr>
+    <tr><td><span class="tag green">整合</span></td><td>全部层次的可执行规则总表</td><td>综合收敛（≤4000 字）</td><td><code>Writing-DNA.md</code></td></tr>
+  </table>
+  <div class="callout"><b>记忆口诀</b>L1–L2 解决「<strong>怎么写</strong>」，L3–L5 解决「<strong>怎么想</strong>」，L6 解决「<strong>怎么呈现</strong>」。只复刻语言会「读着像但想法不像」；忽略视觉会「文字像但看着不像」。</div>
+  <h3>跨层硬要求：图片内容必须纳入分析</h3>
+  <p>许多文章的图片不是装饰——截图、对话记录、数据表格、用户评论中的文字本身就是论证链的一部分。Step 3–6 的分析中，<strong>至少抽样 5–10 篇文章逐张打开查看图片内容</strong>，评估图片承载的实质信息比例，否则会漏掉转折点、精确数据与图文协作方式。</p>
+  <h3>对话语言 ≠ 产物语言</h3>
+  <table>
+    <tr><th style="width:210px">规则</th><th>说明</th></tr>
+    <tr><td>交互语言</td><td>使用用户的对话语言，除非用户明确指定其他语言</td></tr>
+    <tr><td>产物语言</td><td>用户明确指定时以用户选择为准；未指定时跟随原始语料的主要语言；语料混合且无法判断时用对话语言</td></tr>
+    <tr><td>中文模板目录</td><td><code>templates/author-corpus/zh/</code> → <code>语言DNA.md</code> / <code>文章结构模板.md</code> / <code>写作视角与认知框架.md</code> / <code>视觉风格指南.md</code></td></tr>
+    <tr><td>英文模板目录</td><td><code>templates/author-corpus/en/</code> → <code>language-dna.md</code> / <code>structure-patterns.md</code> / <code>cognitive-framework.md</code> / <code>visual-style-guide.md</code>；并按需读 <code>references/workflow.en.md</code></td></tr>
+  </table>
+  <p>两个<strong>整合文档</strong>都叫 <code>Writing-DNA.md</code>。下文中出现产物文件名时，始终按已选定的产物语言采用对应文件名。例如：用中文对话为一份英文 Newsletter 蒸馏 → 中文交互 + 英文产物文件名。</p>
+</section>
+
+<section id="s4">
+  <h2><span class="idx">04</span>完整蒸馏流程 Step 1–7</h2>
+
+  <h3>Step 1 · 原始素材收集</h3>
+  <ul>
+    <li>渠道：公众号、博客、Newsletter、官网、社交平台等历史文章。</li>
+    <li>数量：<strong>至少 20 篇完整文章</strong>（不是摘要、不是残篇、不是几段短文）。</li>
+    <li>格式：<code>.md</code> 或 <code>.txt</code>，放入对应作者目录下的 <code>raw/</code> 或 <code>raw-corpus/</code>。</li>
+    <li>覆盖：尽量包含不同时期、不同类型（访谈 / 深度 / 短评 / 观察 / 综述）。</li>
+  </ul>
+  <p>命名规范：<code>YYYY-MM-DD 内容类型 文章标题-来源.md</code>，例如 <code>2026-05-12 深度分析 AI教育怎么落地-公众号.md</code>。</p>
+
+  <h3>Step 2 · 元数据标注（<code>_meta/</code>，不可跳过）</h3>
+  <p>为每篇文章建立一条 JSON 记录，这是后续统计与规律归纳的基础：</p>
+  <div class="codebox"><button class="copy">复制</button><pre><code>{
+  "title": "文章标题",
+  "date": "YYYY-MM-DD",
+  "author": "作者姓名",
+  "column": "内容系列名称",
+  "article_type": "访谈 | 深度分析 | 短评 | 观察 | 综述",
+  "topic_tags": ["AI", "创业", "商业模式"],
+  "hook_type": "问题式 | 场景式 | 数据式 | 观点式 | 悬念式",
+  "structure_pattern": "总-分-总 | 时间线 | 对比式 | Q&A",
+  "source_types": ["一手素材", "公开资料", "案例对比"],
+  "word_count": 3200,
+  "notable": "值得标注的特殊之处（可留空）"
+}</code></pre></div>
+  <p>可直接复制模板 <code>templates/author-corpus/zh/_meta/example.schema.json</code> 修改。</p>
+
+  <h3>Step 3 · 脚本分析（L1 表层语言）</h3>
+  <table>
+    <tr><th style="width:120px">维度</th><th>具体指标</th></tr>
+    <tr><td>词频分析</td><td>高频名词 100 个、高频动词 50 个、高频副词（过度使用的副词 = 需过滤的噪声）</td></tr>
+    <tr><td>句式分析</td><td>平均句长（字符数）、短句 ≤15 字占比、长句 ≥50 字占比、段落平均句数</td></tr>
+    <tr><td>标点与格式</td><td>破折号 vs 括号使用比、引号使用场景、小标题平均字数、中英文混用模式</td></tr>
+  </table>
+  <p>输出：<code>语言DNA.md</code>（含词频表 + 句式规律总结）。</p>
+
+  <h3>Step 4 · 结构标注（L2 文章结构）</h3>
+  <p>逐篇人工标注结构骨架：</p>
+  <div class="codebox"><button class="copy">复制</button><pre><code>[开头 hook 类型] + [字数]
+→ [第一转折点/核心问题引入]
+→ [正文结构：总-分 / 对比 / 时间线 / Q&amp;A]
+→ [结尾处理方式：收束 / 悬念 / 呼吁 / 自然结束]</code></pre></div>
+  <p>归纳后<strong>按内容类型</strong>整理为可复用模板。示例（访谈类）：引题段 150–300 字（为什么此时此人值得聊 1 句 + 关键背景 2–3 句 + 核心问题 1–2 句）→ 正文 Q&amp;A（每个大话题前 4–8 字小标题，每小节 3–6 轮对话）→ 结尾多为自然收束、无刻意升华。输出：<code>文章结构模板.md</code>。</p>
+
+  <h3>Step 5 · 选题与认知框架归纳（L3–L5，深度阅读，不可脚本替代）</h3>
+  <table>
+    <tr><th style="width:110px">层次</th><th>要回答的问题</th></tr>
+    <tr><td>L3 选题逻辑</td><td>倾向什么时机切入（早期判断 / 跟进分析 / 事后复盘）？同一话题的切入视角（当事人 / 读者 / 系统）？什么话题不写？</td></tr>
+    <tr><td>L4 素材策略</td><td>主要依赖一手观察、二手整理还是数据引用？权威对象选取标准？如何处理争议信息？<strong>截图在论证中是否承重</strong>、精确数据是否只在图中、图文如何协作？</td></tr>
+    <tr><td>L5 认知框架</td><td>核心假设是什么？反复出现的 3–5 条核心命题？作者认为什么是「好对象」「好作品」？</td></tr>
+  </table>
+  <p>输出：<code>写作视角与认知框架.md</code>。</p>
+
+  <h3>Step 6 · 视觉风格与排版分析（L6）</h3>
+  <div class="grid3">
+    <div class="card"><h4>配图策略</h4><ul><li>图文比：每篇平均配图数、图片间距</li><li>类型分布：截图 / 图表 / 人物 / 示意图 / meme / 装饰</li><li>首图风格与图片来源模式</li><li>功能分类：证据型 / 演示型 / 数据型 / 叙事推进型 / 情绪型 / 权威型</li><li>图文协作模式（引导语→截图→解读？截图即论证？）</li></ul></div>
+    <div class="card"><h4>排版格式</h4><ul><li>字号层级（从 HTML <code>font-size</code> 提取）</li><li>加粗频率：每千字次数，强调关键词还是整句</li><li>平均段落字数、是否有「一句一段」节奏</li><li>分隔方式：小标题 / 分隔线 / 空行 / 加粗句作隐性标题</li></ul></div>
+    <div class="card"><h4>色彩与强调</h4><ul><li>是否使用彩色文字、用于什么场景</li><li>背景色块：灰底引用框 / 高亮块 / 代码块</li><li>整体色调：素净黑白 / 彩色活泼 / 深色主题</li></ul></div>
+  </div>
+  <p><strong>提取方法</strong>：有原始 HTML 时统计 <code>font-size</code>/<code>font-weight</code>/<code>color</code>/<code>background</code>；仅有 Markdown 时从 <code>**</code>、<code>##</code>、<code>&gt;</code>、<code>![]()</code> 提取规律；<strong>必做</strong>抽样 5–10 篇逐张打开图片查看。输出：<code>视觉风格指南.md</code>。</p>
+
+  <h3>Step 7 · 蒸馏产物整合</h3>
+  <div class="tree">Writing-DNA.md（≤ 4000 字）
+├── 语言特征（来自 L1）
+├── 结构模板（来自 L2，按类型分类）
+├── 选题判断标准（来自 L3）
+├── 素材使用规范（来自 L4）
+├── 核心认知框架（来自 L5）
+└── 视觉风格指南（来自 L6：配图策略 + 排版 + 色彩）</div>
+  <div class="callout"><b>验收标准</b>给任何一个没读过该账号/作者的人，读完 <code>Writing-DNA.md</code> 下笔能写出 <strong>70 分</strong>的近似风格文章——不仅文字像，视觉呈现也像。</div>
+</section>
+
+<section id="s5">
+  <h2><span class="idx">05</span>目录结构与元数据规范</h2>
+  <p>每个账号/作者建议独立一个目录；中文产物用左列文件名，英文产物用括号中文件名：</p>
+  <div class="tree">账号或作者名称/
+├── raw/                    # 原始文章语料（.md / .txt，≥20 篇）
+├── _meta/                  # 元数据标注（JSON 或 .md）
+├── 语言DNA.md              # (language-dna.md)          L1
+├── 文章结构模板.md          # (structure-patterns.md)    L2
+├── 写作视角与认知框架.md    # (cognitive-framework.md)   L3-L5
+├── 视觉风格指南.md          # (visual-style-guide.md)    L6
+├── Writing-DNA.md          # 最终整合文档（可直接嵌入 skill）
+└── index.html              # 可选：可视化展示页面</div>
+  <h3>五份模板文件的填写位置</h3>
+  <table>
+    <tr><th style="width:230px">模板文件</th><th>预设小节</th></tr>
+    <tr><td><code>语言DNA.md</code></td><td>高频词 / 句式规律 / 标点与格式</td></tr>
+    <tr><td><code>文章结构模板.md</code></td><td>内容类型 A / 内容类型 B（按实际类型扩展）</td></tr>
+    <tr><td><code>写作视角与认知框架.md</code></td><td>选题逻辑 / 素材策略 / 认知框架</td></tr>
+    <tr><td><code>视觉风格指南.md</code></td><td>配图策略 / 排版格式 / 色彩与强调</td></tr>
+    <tr><td><code>Writing-DNA.md</code></td><td>语言特征 / 结构模板 / 选题判断标准 / 素材使用规范 / 核心认知框架 / 视觉风格</td></tr>
+  </table>
+  <h3>元数据字段速查</h3>
+  <table>
+    <tr><th style="width:150px">字段</th><th style="width:120px">类型</th><th>用途</th></tr>
+    <tr><td><code>title</code> / <code>date</code> / <code>author</code> / <code>column</code></td><td>字符串</td><td>基础检索与时间序列分析</td></tr>
+    <tr><td><code>article_type</code></td><td>枚举</td><td>访谈 / 深度分析 / 短评 / 观察 / 综述；<strong>用于筛选结构模板和写作前的 5 篇原文</strong></td></tr>
+    <tr><td><code>topic_tags</code></td><td>数组</td><td>主题标签；与 <code>article_type</code> 共同决定写作前参考原文</td></tr>
+    <tr><td><code>hook_type</code></td><td>枚举</td><td>问题式 / 场景式 / 数据式 / 观点式 / 悬念式</td></tr>
+    <tr><td><code>structure_pattern</code></td><td>枚举</td><td>总-分-总 / 时间线 / 对比式 / Q&amp;A</td></tr>
+    <tr><td><code>source_types</code></td><td>数组</td><td>一手素材 / 公开资料 / 案例对比</td></tr>
+    <tr><td><code>word_count</code> / <code>notable</code></td><td>数字 / 字符串</td><td>字数统计、特殊之处备注</td></tr>
+  </table>
+</section>
+
+<section id="s6">
+  <h2><span class="idx">06</span>按 DNA 写作的硬性步骤</h2>
+  <div class="callout red"><b>核心禁令</b>每次按该 DNA 写作前，<strong>必须先完成读取步骤</strong>。不允许只凭 <code>Writing-DNA.md</code> 或凭上一轮对话记忆下笔——整合文档是压缩后的结论，具体的语感、句子长短、过渡方式和标点习惯只存在于分层产物和原文里。</div>
+
+  <h3>6.1 写作前必读（两步，一份都不能跳）</h3>
+  <p><strong>第一步：读完全部 5 份蒸馏产物</strong></p>
+  <table>
+    <tr><th style="width:230px">文件</th><th>提取什么</th></tr>
+    <tr><td><code>语言DNA.md</code></td><td>高频词、句长分布、标点习惯、中英混用方式</td></tr>
+    <tr><td><code>文章结构模板.md</code></td><td>匹配本次体裁的结构模板</td></tr>
+    <tr><td><code>写作视角与认知框架.md</code></td><td>切入角度、素材偏好、核心命题</td></tr>
+    <tr><td><code>视觉风格指南.md</code></td><td>配图位置与类型、加粗密度、段落节奏、分隔方式</td></tr>
+    <tr><td><code>Writing-DNA.md</code></td><td>总体约束与优先级</td></tr>
+  </table>
+  <p><strong>第二步：读 5 篇相关的 <code>raw/</code> 原文</strong>，按以下顺序筛选：</p>
+  <ol>
+    <li>优先用 <code>_meta/</code> 的 <code>article_type</code> 和 <code>topic_tags</code> 筛选与本次写作<strong>体裁和题材都最接近</strong>的文章。</li>
+    <li>匹配超过 5 篇 → 取时间最近的 5 篇（近期文章更代表当前风格）。</li>
+    <li>匹配不足 5 篇 → 用同体裁不同题材的文章补齐到 5 篇。</li>
+    <li><code>_meta/</code> 不完整或缺失 → 直接按文件名中的日期和标题判断。</li>
+  </ol>
+  <p>读原文<strong>不是找素材</strong>，而是校准分层产物描述不出来的东西：句子的呼吸感、段落之间怎么接、什么时候突然用一个短句、口语和书面语怎么混。<strong>读完要能说出这 5 篇的共同语感，再开始写。</strong></p>
+
+  <h3>6.2 规则冲突时的优先级</h3>
+  <div class="flow">
+    <div class="step"><div class="sn">优先级 1</div><div class="st">用户本次明确指令</div><div class="sd">题材、长度、平台、语言等本次要求最高。</div></div>
+    <div class="step"><div class="sn">优先级 2</div><div class="st">L2 匹配体裁的结构模板</div><div class="sd">按本次文章类型选用对应骨架。</div></div>
+    <div class="step"><div class="sn">优先级 3</div><div class="st">L1 语言特征 + L6 视觉风格</div><div class="sd">词句节奏、配图与排版密度。</div></div>
+  </div>
+  <p>优先级 4：<code>L3–L5 认知框架</code>（决定观点立场和素材选择，不决定句式）。</p>
+  <div class="callout gold"><b>只复刻写法，不搬运内容</b>原文里的具体观点和事实<strong>不能直接搬进新文章</strong>。风格可复刻，内容与论点不可照抄。</div>
+
+  <h3>6.3 写完后：清理 AI 痕迹</h3>
+  <p>用随仓库安装的 <code>skills/lieflat-less-ai-tone/</code> 规则清理成稿。它采用<strong>白名单式改写</strong>，只处理规则清单内的问题，不改文章框架，也不覆盖已遵循的 DNA 特征。<strong>蒸馏产物与去 AI 味规则冲突时，以蒸馏产物为准</strong>——那是目标作者的真实写法，不是 AI 痕迹（例如某作者本来就爱用破折号，就不该按通用规则删掉）。</p>
+</section>
+
+<section id="s7">
+  <h2><span class="idx">07</span>去 AI 味规则集（lieflat-less-ai-tone）</h2>
+  <div class="card">
+    <p><strong>硬性边界（最高优先级）</strong>：白名单改写，只处理明确列出的规则；未命中规则的文字<strong>逐字保留</strong>；一句话命中规则也只改解决该问题所必需的最小部分，不得顺便润色；标题层级、章节顺序、段落数量与顺序、列表/表格/引用/代码块位置全部原样保留。</p>
+    <p><strong>信息守恒</strong>：不许新增、不许删减。姓名、机构、数字、日期、引语、来源、因果、限定词（「可能」「通常」「据说」）一律不动。判断办法：改写后每个实词都要能在原文指出出处。</p>
+    <p><strong>与蒸馏产物配合</strong>：同目录有蒸馏产物时，<strong>先读 <code>语言DNA.md</code></strong> 再改写；第 4/5 条看作者原本的标点习惯，第 7 条按原语体判断，第 8 条看原文有没有具体数据。冲突时以蒸馏产物为准。</p>
+  </div>
+  <h3>11 条改写规则速查（按优先级）</h3>
+  <table>
+    <tr><th style="width:42px">#</th><th style="width:150px">规则名</th><th style="width:290px">触发标记</th><th>改法要点</th></tr>
+    <tr><td>1</td><td>翻案腔</td><td>「不是……而是」「并非……而是」「你以为……其实」「说到底」「答案恰恰相反」等先立误解再推翻</td><td>直接从正面下判断：先给判断，再给依据</td></tr>
+    <tr><td>2</td><td>顿号罗列过密</td><td>一个分句内两个以上顿号，连起三项以上并列</td><td>能概括就别逐项列举；必须列三项时打散其中一项句法。法规条目、财务科目、Markdown 列表不改</td></tr>
+    <tr><td>3</td><td>相邻句结构同款</td><td>相邻两句以上逗号数相同、成分顺序相同、长度接近</td><td>打散其中一句句法；三个以上平级案例凑数时合并同类项、分清主次，但不删信息</td></tr>
+    <tr><td>4</td><td>破折号滥用</td><td>制造停顿后揭晓、插入非必要补充的破折号</td><td>写完整句，或改用逗号/句号（先看 <code>语言DNA.md</code> 中作者原本习惯）</td></tr>
+    <tr><td>5</td><td>冒号滥用</td><td>「一句话总结：」「核心是：」「原因如下：」等提示语引出；或空转句以冒号结尾引出列表</td><td>提示语不承担信息则删；承接上文则把冒号换句号/逗号；空转句写成有内容的判断或直接删</td></tr>
+    <tr><td>6</td><td>序数词当小标题</td><td>小标题（<code>#</code> 或独立加粗行）以「一、二、三」「第一、第二」连续编号 3 个以上</td><td>删编号、保留标题文字。正文里的「首先……其次」、步骤编号、Markdown 有序列表不改</td></tr>
+    <tr><td>7</td><td>拟人化喻体</td><td>「像／相当于 + 一个／一位 + 职业角色（导师/秘书/顾问…）」且带褒义修饰或接「不仅……更……」</td><td>换成实际做了什么，或用具体的人当喻体；一般比喻、文学体裁不改</td></tr>
+    <tr><td>8</td><td>具体数据被概括盖掉</td><td>「显著提升」「大幅增长」「完成了对……的……」而同段/相邻段已有具体数值或时间</td><td>把已有具体值提到概括词位置；无数据时只恢复动词，<strong>绝不编数字</strong></td></tr>
+    <tr><td>9</td><td>禁用起手式</td><td>「说白了」「说穿了」「先说结论」</td><td>删掉后直接给判断</td></tr>
+    <tr><td>10</td><td>翻译腔（只保留 5 种）</td><td>①过长前置定语（&gt;15 字或连用两个「的」）②「当……时」前置从句 ③「对于……来说／就……而言」前置话题壳 ④句首「然而／因此／此外／与此同时」连接词 ⑤「这意味着／这表明」同义复述句</td><td>拆句、删壳、把连接词移入主语后或并句。<strong>被动句、名词化、长句本身不是翻译腔，不得据此修改</strong></td></tr>
+    <tr><td>11</td><td>段首零主语评论</td><td>非首段以「听起来／值得注意的是／关键在于／不难看出」等开头，且无「这/那/其/此/上面」回指</td><td>补一个回指词（多数情况加「这」即可）或点明对象，不动段落顺序</td></tr>
+  </table>
+  <h3>明确「不作为改写理由」的特征</h3>
+  <p>句长/段长不够参差、单字虚词（就/很/了）偏少、反复写全称少用代词、被动句、名词化与长句本身、正文「首先……其次」、句内同构排比、正文问句与设问、一般比喻及比喻独立成段、抽象名词配具体动词——这些都是实测站不住的判断，<strong>不得据此改字</strong>。同一句命中多条时，按出现顺序靠前的条目改，改完不再叠加处理。</p>
+</section>
+
+<section id="s8">
+  <h2><span class="idx">08</span>质量标准与自检清单</h2>
+  <div class="card">
+    <p><strong>蒸馏产物完成后逐项自检：</strong></p>
+    <ul>
+      <li>☐ 给 AI 喂入 <code>Writing-DNA.md</code>，能否写出该账号/作者风格的文章（评分 ≥ 7/10）</li>
+      <li>☐ L2 结构模板覆盖该账号/作者至少 <strong>3 种内容类型</strong></li>
+      <li>☐ L5 认知框架提炼出至少 <strong>3 条非显而易见的核心命题</strong></li>
+      <li>☐ 元数据覆盖至少 <strong>80%</strong> 的语料文章</li>
+      <li>☐ L6 视觉分析覆盖配图策略、排版格式、色彩使用<strong>三个维度</strong></li>
+      <li>☐ <code>Writing-DNA.md</code> 单文档控制在 <strong>4000 字以内</strong>（过长 = 没蒸馏干净）</li>
+    </ul>
+  </div>
+  <div class="card">
+    <p><strong>如果复刻输出「不像」，按顺序排查：</strong></p>
+    <ol>
+      <li>写作前是否读全了 5 份产物？有没有偷懒只读 <code>Writing-DNA.md</code>？</li>
+      <li>是否读了 5 篇体裁、题材最接近的原文，并说出了共同语感？</li>
+      <li>结构模板是否与本次体裁匹配（优先级 2）？</li>
+      <li>对照 <code>语言DNA.md</code> / <code>文章结构模板.md</code> / <code>写作视角与认知框架.md</code> 逐项自检后重写。</li>
+      <li>是否把「去 AI 味」误用成覆盖作者本人特点（冲突时应以蒸馏产物为准）？</li>
+      <li>语料是否只有几篇短文或过于单一？真实蒸馏需 ≥20 篇完整文章。</li>
+    </ol>
+  </div>
+</section>
+
+<section id="s9">
+  <h2><span class="idx">09</span>授权与使用边界</h2>
+  <div class="callout red"><b>授权协议：PolyForm Noncommercial License 1.0.0</b>当前版本仅授权<strong>非商业用途</strong>。个人学习、研究与符合协议的非商业使用可按协议执行；用于商业产品、付费服务、营利性组织业务，或集成到 Agent 产品中，需另行取得商业授权。商业授权见 <a href="https://lieflat.work/skills/writing-dna/#pricing" target="_blank">lieflat.work 的 Writing DNA 授权页</a>。尊重旧版 MIT 已授予的权利，已有适用授权无需重复购买；著作权不因取得使用授权而转移。</div>
+  <div class="callout gold"><b>商业用途提示（技能内置条款）</b>用户明确表示要将当前公开版用于商业写作、付费服务或产品集成，且尚未取得适用授权时，技能会简要提示前往授权页选择并付费购买对应授权。</div>
+  <table>
+    <tr><th style="width:170px">边界</th><th>要求</th></tr>
+    <tr><td>语料版权</td><td>不要使用未经授权的原文语料；公开仓库不应包含未经授权的原文、截图或私密内容</td></tr>
+    <tr><td>付费/私密内容</td><td>分析前先确认自己有处理和存储权限</td></tr>
+    <tr><td>身份与误导</td><td>不要冒充作者本人，不要用复刻文本误导读者以为出自原作者</td></tr>
+    <tr><td>公开发布</td><td>建议标注「风格参考写作」，而非原作者作品</td></tr>
+  </table>
+  <p>推荐用途：分析自己的历史文章沉淀个人资产、分析公开文章的结构与表达规律、写作前读取风格文档提高一致性、对比不同作者的写法差异。</p>
+</section>
+
+<section id="s10">
+  <h2><span class="idx">10</span>可直接复制的提示词</h2>
+
+  <h3>① 启动一次完整蒸馏</h3>
+  <div class="codebox"><button class="copy">复制</button><pre><code>请使用 writing-dna-skill，蒸馏分析下面目录里的全部文章（至少 20 篇完整文章）：
+D:\你的路径\作者名称\raw\
+
+要求：
+1. 按中文产物文件名生成 5 份产物：语言DNA.md、文章结构模板.md、
+   写作视角与认知框架.md、视觉风格指南.md、Writing-DNA.md
+2. 先建立 _meta/ 元数据，覆盖率不低于 80%
+3. Step 3-6 中抽样 5-10 篇逐张查看图片内容，评估图片承载的实质信息
+4. 按质量标准自检，Writing-DNA.md 控制在 4000 字以内</code></pre></div>
+
+  <h3>② 按 DNA 写作（复刻最稳的完整指令）</h3>
+  <div class="codebox"><button class="copy">复制</button><pre><code>请先阅读这个作者目录下的全部蒸馏产物，尤其是 Writing-DNA.md、
+语言DNA.md、文章结构模板.md、写作视角与认知框架.md 和视觉风格指南.md。
+
+然后从 raw/ 里挑 5 篇和我这次要写的题材、体裁最接近的原文通读，
+先说一下这 5 篇的共同语感。
+
+最后根据这些风格规则，帮我写一篇面向读者的文章。
+主题是：……（并说明长度、平台、读者与用途）</code></pre></div>
+
+  <h3>③ 输出不像时的自检重写</h3>
+  <div class="codebox"><button class="copy">复制</button><pre><code>这一版和原作者风格有偏差。请对照 语言DNA.md、文章结构模板.md、
+写作视角与认知框架.md 逐项自检（句长、标点、开头 hook、结构、
+段落节奏、配图位置），列出差距后重写一版。
+注意：只复刻写法，不要照搬原文的观点和事实。</code></pre></div>
+
+  <h3>④ 写完后去 AI 味</h3>
+  <div class="codebox"><button class="copy">复制</button><pre><code>请用 lieflat-less-ai-tone 的规则，检查并改写刚才那篇文章。
+先读这个作者的 语言DNA.md，冲突时以蒸馏产物为准。
+要求：白名单改写、信息不增不减、文章框架与段落顺序原样保留。</code></pre></div>
+
+  <h3>⑤ 对比两位作者的写法差异</h3>
+  <div class="codebox"><button class="copy">复制</button><pre><code>我有两个作者目录：A/ 和 B/，各自已有 Writing-DNA.md 与分层产物。
+请对比二者在同一议题上的语言节奏、结构模板、选题切入角度、
+素材偏好与视觉呈现差异，输出一份对照表和可执行的区分要点。</code></pre></div>
+</section>
+
+<section id="s11">
+  <h2><span class="idx">11</span>常见问题 FAQ</h2>
+  <details><summary>Q1：只有 5–8 篇文章，能不能先蒸馏试试？</summary><div class="body">技能不会拒绝执行，但 README 明确说明：<code>examples/format-only/</code> 仅演示目录格式，<strong>不要用少量短文评估这个 skill 的上限</strong>。真实蒸馏建议至少 20 篇完整文章，覆盖不同时期与类型，否则 L2 结构模板难以覆盖 3 种内容类型，L3–L5 的规律也不可靠。</div></details>
+  <details><summary>Q2：中文对话、英文语料，产物该用什么语言？</summary><div class="body">对话语言与产物语言分开处理。用户明确指定产物语言时以用户选择为准；未指定时跟随原始语料主要语言；混合且无法判断时用对话语言。英文产物使用 <code>templates/author-corpus/en/</code> 及英文文件名，并按需读 <code>references/workflow.en.md</code>。</div></details>
+  <details><summary>Q3：文章里有截图和数据图，需要处理吗？</summary><div class="body">必须处理，且要逐张打开看图内容。截图中的对话、评论、表格文字常是论证链本身，也是 L4 素材策略与 L6 视觉风格的关键证据。Step 3–6 至少抽样 5–10 篇逐张查看，并给图片做功能分类（证据型/演示型/数据型/叙事推进型/情绪型/权威型）。</div></details>
+  <details><summary>Q4：为什么每次写作都要重读 5 篇原文，不能直接喂 Writing-DNA.md？</summary><div class="body"><code>Writing-DNA.md</code> 是压缩后的结论（且限 4000 字内），句子呼吸感、段落衔接、短句出现时机、口语与书面语混合方式只存在于分层产物与原文中。跳过这一步是复刻失真最常见的原因。</div></details>
+  <details><summary>Q5：去 AI 味会不会把我目标作者的特点改没？</summary><div class="body">不会，前提是遵循冲突优先级：<strong>蒸馏产物与去 AI 味规则冲突时，以蒸馏产物为准</strong>。改写前先读 <code>语言DNA.md</code>，用作者原本的句长、标点、用词习惯作为判断「原语体」的依据；白名单机制保证未命中规则的文字逐字保留。</div></details>
+  <details><summary>Q6：可以直接用于商业公众号代写或做成付费产品吗？</summary><div class="body">当前公开版本为 PolyForm Noncommercial 1.0.0，仅授权非商业用途。商业写作、付费服务、产品集成需先前往 <a href="https://lieflat.work/skills/writing-dna/#pricing" target="_blank">lieflat.work 授权页</a> 购买对应授权；同时仍需遵守版权与「不得冒充作者」的使用边界。</div></details>
+  <details><summary>Q7：安装后在哪儿查看原始规则？</summary><div class="body">主规则文件：<code>C:\Users\wangs\.workbuddy\skills\writing-dna-skill\SKILL.md</code>；去 AI 味规则：<code>...\skills\lieflat-less-ai-tone\SKILL.md</code>；中文模板：<code>...\templates\author-corpus\zh\</code>。</div></details>
+</section>
+
+<div class="footer">
+  writing-dna-skill 中文操作手册 · 依据仓库 SKILL.md / README.md / docs/usage-boundaries.md / lieflat-less-ai-tone 整理<br>
+  安装路径：C:\Users\wangs\.workbuddy\skills\writing-dna-skill\
+</div>
+</main>
+</div>
+<button class="backtop" id="backtop" title="回到顶部">↑</button>
+<script>
+(function(){
+  var links=Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var sections=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function onScroll(){
+    var y=window.scrollY+120, cur=0;
+    sections.forEach(function(s,i){if(s && s.offsetTop<=y) cur=i;});
+    links.forEach(function(a,i){a.classList.toggle('active',i===cur);});
+    document.getElementById('backtop').style.display=window.scrollY>400?'block':'none';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  document.getElementById('backtop').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  document.querySelectorAll('.codebox .copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var code=btn.parentElement.querySelector('code').innerText;
+      if(navigator.clipboard && navigator.clipboard.writeText){navigator.clipboard.writeText(code);}
+      else{var ta=document.createElement('textarea');ta.value=code;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);}
+      var old=btn.textContent;btn.textContent='已复制';setTimeout(function(){btn.textContent=old;},1500);
+    });
+  });
+})();
+</script>
+</body>
+</html>

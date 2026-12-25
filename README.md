@@ -25,3 +25,14 @@ VS Code 风格打字机动画视频生成技能：逐字出现 + 机械键盘音
 - **安装**：将 `typewriter-video/` 复制到 `~/.workbuddy/skills/`、`~/.claude/skills/` 或 `~/.agents/skills/`，重启 Agent 即可
 - **中文说明**：`Typewriter-Video-Skill-中文使用说明.html`（离线单页网页）
 - **配套资源**：`typewriter-video/assets/template/`（完整 Remotion 项目模板，含 53 个音效与 3 个字体）
+
+### writing-dna-skill
+
+从至少 20 篇完整文章蒸馏可复用的写作 DNA：语言、文章结构、选题逻辑、素材策略、认知框架与视觉风格六层分析，生成 `Writing-DNA.md`；按 DNA 写作前强制读完全部分层产物与 5 篇最接近的原文，并附「去 AI 味」白名单规则集。
+
+- **目录**：`writing-dna-skill/`（入口为 `writing-dna-skill/SKILL.md`）
+- **上游**：https://github.com/larashero3-dotcom/writing-dna-skill
+- **许可**：PolyForm Noncommercial License 1.0.0（仅非商业用途；商业授权见 https://lieflat.work/skills/writing-dna/#pricing ）
+- **安装**：将 `writing-dna-skill/` 复制到 `~/.workbuddy/skills/`、`~/.claude/skills/` 或 `~/.agents/skills/`，重启 Agent 即可
+- **中文说明**：`writing-dna-skill-中文使用说明.html`（离线单页网页，12 节）
+- **配套资源**：`writing-dna-skill/templates/author-corpus/zh/` 与 `en/`（中英文产物模板）、`writing-dna-skill/skills/lieflat-less-ai-tone/SKILL.md`（去 AI 味规则集）
